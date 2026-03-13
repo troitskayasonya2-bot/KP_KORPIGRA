@@ -1,0 +1,111 @@
+/* ===== БЛОК: Анимация свайпа «Листайте вправо» — создаётся через JS, если #swipeHintRight ещё нет ===== */
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const target = document.getElementById('rec1817658841');
+  if (!target) return;
+
+  if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
+  if (target.querySelector('#swipeHintRight')) return;
+
+  const wrap = document.createElement('div');
+  wrap.id = 'swipeHintRight';
+  wrap.setAttribute('aria-hidden', 'true');
+  wrap.innerHTML = `
+    <div class="sh-stage">
+      <div class="sh-slide sh-a"></div>
+      <div class="sh-slide sh-b"></div>
+      <div class="sh-slide sh-c"></div>
+      <div class="sh-hand"></div>
+    </div>
+  `;
+  target.appendChild(wrap);
+});
+</script>
+
+<style>
+#rec1817658841 #swipeHintRight{ display:none; }
+
+@media (max-width: 980px){
+
+  #rec1817658841 #swipeHintRight{
+    display:block;
+    position:absolute;
+    right: 10px;
+    top: -32px;
+    width: 150px;
+    height: 40px;
+    pointer-events:none;
+    z-index: 10;
+    opacity: 1;
+  }
+
+  #rec1817658841 #swipeHintRight .sh-stage{
+    position:absolute;
+    inset:0;
+  }
+
+  /* вертикальные "слайды", без скруглений */
+  #rec1817658841 #swipeHintRight .sh-slide{
+    position:absolute;
+    bottom: 6px;
+    width: 18px;
+    height: 30px;
+    border-radius: 0;
+    background: rgba(0,0,0,.12);
+    will-change: transform, opacity;
+  }
+
+  /* 2 секунды */
+  #rec1817658841 #swipeHintRight .sh-a{ animation: carA 2s ease-in-out infinite; }
+  #rec1817658841 #swipeHintRight .sh-b{ animation: carB 2s ease-in-out infinite; background: rgba(0,0,0,.10); }
+  #rec1817658841 #swipeHintRight .sh-c{ animation: carC 2s ease-in-out infinite; background: rgba(0,0,0,.08); }
+
+  @keyframes carA{
+    0%, 30%   { transform: translateX(112px) scale(.92); opacity:.22; }
+    55%       { transform: translateX(86px)  scale(1.00); opacity:.58; }
+    100%      { transform: translateX(86px)  scale(1.00); opacity:.58; }
+  }
+  @keyframes carB{
+    0%, 30%   { transform: translateX(86px)  scale(1.00); opacity:.58; }
+    55%       { transform: translateX(60px)  scale(.92); opacity:.24; }
+    100%      { transform: translateX(60px)  scale(.92); opacity:.24; }
+  }
+  @keyframes carC{
+    0%, 30%   { transform: translateX(60px)  scale(.92); opacity:.24; }
+    55%       { transform: translateX(44px)  scale(.86); opacity:0; }
+    56%       { transform: translateX(132px) scale(.86); opacity:0; }
+    80%       { transform: translateX(112px) scale(.92); opacity:.22; }
+    100%      { transform: translateX(112px) scale(.92); opacity:.22; }
+  }
+
+  /* ПАЛЕЦ (иконка), чуть прозрачнее + вращение "кисти" */
+  #rec1817658841 #swipeHintRight .sh-hand{
+    position:absolute;
+    right: 50px;
+    bottom: 7px;
+    width: 30px;
+    height: 30px;
+    z-index: 20;
+
+    opacity: .78; /* чуть прозрачнее */
+    background-image: url("https://static.tildacdn.com/tild3166-3837-4161-b835-303764303236/ic_touch_app_48px.png");
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:contain;
+
+    /* ключ: точка вращения ближе к "основанию кисти" */
+    transform-origin: 70% 85%;
+    will-change: transform, opacity;
+    animation: handSwipe 2s ease-in-out infinite;
+  }
+
+  /* свайп влево + лёгкий поворот кисти влево */
+  @keyframes handSwipe{
+    0%, 30% { transform: translateX(0) rotate(0deg); opacity:.70; }
+    55%     { transform: translateX(-12px) rotate(-12deg); opacity:.85; }
+    70%     { transform: translateX(0) rotate(0deg); opacity:.78; }
+    100%    { transform: translateX(0) rotate(0deg); opacity:.70; }
+  }
+}
+</style>

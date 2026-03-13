@@ -1,0 +1,38 @@
+/* ===== БЛОК: Popup — шапка уходит под попап при открытии ===== */
+
+<style>
+  /* Когда открыт попап: шапка остаётся, но УХОДИТ ПОД попап */
+  html.kg-popup-open #rec1851582701{
+    z-index: 0 !important;
+    position: relative !important; /* чтобы z-index применился стабильно */
+  }
+
+  /* Попапам гарантируем верх */
+  html.kg-popup-open .t-popup,
+  html.kg-popup-open .t-popup__container,
+  html.kg-popup-open .t-popup_show{
+    z-index: 999999 !important;
+  }
+</style>
+
+<script>
+(function(){
+  function isPopupOpen(){
+    // Открытый попап Тильды
+    return !!document.querySelector('.t-popup.t-popup_show, .t-popup_show');
+  }
+
+  function sync(){
+    document.documentElement.classList.toggle('kg-popup-open', isPopupOpen());
+  }
+
+  sync();
+
+  // реагируем на открытие/закрытие попапа через DOM
+  const obs = new MutationObserver(sync);
+  obs.observe(document.body, {childList:true, subtree:true});
+
+  // страховка, потому что Тильда любит "не сказать" что закрыла
+  setInterval(sync, 400);
+})();
+</script>

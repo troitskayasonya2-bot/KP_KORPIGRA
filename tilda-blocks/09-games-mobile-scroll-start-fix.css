@@ -1,0 +1,135 @@
+/* ===== БЛОК: Fix — мобильный скроллер игр стартует с первой карточки (не с середины) ===== */
+
+<style>
+/* ================================
+   KP MOBILE START FIX (ONLY for games scroller)
+   НЕ ломает пользовательский скролл
+================================ */
+@media (max-width: 980px){
+  /* если у тебя есть snap в карточках, оставим его */
+  #rec1817658841 .kg-card{
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
+  /* важно: iOS якорение может сдвигать */
+  #rec1817658841 *{ overflow-anchor: none !important; }
+
+  /* Safari + smooth иногда стартует "с середины" */
+  #rec1817658841 [style*="overflow-x"],
+  #rec1817658841 .kg-grid{
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<script>
+/* ================================
+   KP: start games scroller from first card on mobile
+   - сбрасывает ТОЛЬКО ОДИН РАЗ на загрузке
+   - и после фильтра kg:gamesFilter
+   - НЕ сбрасывает, если пользователь уже листал руками
+================================ */
+(function(){
+  function isMobile(){
+    return window.matchMedia && window.matchMedia('(max-width: 980px)').matches;
+  }
+
+  function findRealXScroller(){
+    var rec = document.getElementById('rec1817658841');
+    if(!rec) return null;
+
+    // 1) пробуем стандартный контейнер
+    var grid = rec.querySelector('.kg-grid');
+    if(grid && grid.scrollWidth > grid.clientWidth + 5) return grid;
+
+    // 2) ищем реальный X-скроллер
+    var nodes = rec.querySelectorAll('*');
+    for(var i=0;i<nodes.length;i++){
+      var el = nodes[i];
+      if(!el || el.offsetParent === null) continue;
+      var cs = getComputedStyle(el);
+      var ox = cs.overflowX;
+      if((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 5){
+        return el;
+      }
+    }
+    return null;
+  }
+
+  // флаг: пользователь уже листал ленту -> не трогаем
+  var userTouched = false;
+
+  function markUserTouched(scroller){
+    if(!scroller || scroller.__kp_touch_bound) return;
+    scroller.__kp_touch_bound = true;
+
+    var onTouch = function(){ userTouched = true; };
+    scroller.addEventListener('touchstart', onTouch, {passive:true});
+    scroller.addEventListener('wheel', onTouch, {passive:true});
+    scroller.addEventListener('pointerdown', onTouch, {passive:true});
+    scroller.addEventListener('scroll', function(){
+      // если реально ушли от начала
+      if(scroller.scrollLeft > 2) userTouched = true;
+    }, {passive:true});
+  }
+
+  function resetToStart(reason){
+    if(!isMobile()) return;
+
+    var scroller = findRealXScroller();
+    if(!scroller) return;
+
+    markUserTouched(scroller);
+
+    // ✅ критично: НЕ сбрасываем, если человек уже листал (кроме фильтра)
+    if(userTouched && reason !== 'filter') return;
+
+    // временно гасим snap, чтобы iOS не "прилипал" к середине
+    var prevSnap = scroller.style.scrollSnapType;
+    scroller.style.scrollSnapType = 'none';
+
+    // сброс только по X
+    scroller.scrollLeft = 0;
+    if(scroller.scrollTo) scroller.scrollTo({ left: 0, behavior: 'auto' });
+
+    requestAnimationFrame(function(){
+      scroller.scrollLeft = 0;
+      requestAnimationFrame(function(){
+        scroller.style.scrollSnapType = prevSnap || '';
+      });
+    });
+  }
+
+  function boot(){
+    // 1 раз на загрузке (несколько попыток, пока Тильда дорисует)
+    resetToStart('boot');
+    setTimeout(function(){ resetToStart('boot'); }, 250);
+    setTimeout(function(){ resetToStart('boot'); }, 800);
+    setTimeout(function(){ resetToStart('boot'); }, 1600);
+
+    // привяжем отслеживание касания, как только найдём скроллер
+    var sc = findRealXScroller();
+    if(sc) markUserTouched(sc);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  // Safari любит восстанавливать горизонтальную позицию при возврате назад
+  window.addEventListener('pageshow', function(){
+    // но только если пользователь не листал
+    resetToStart('boot');
+  });
+
+  // После фильтров можно возвращать в начало (это ожидаемо)
+  window.addEventListener('kg:gamesFilter', function(){
+    userTouched = false; // после смены фильтров считаем "новую ленту"
+    setTimeout(function(){ resetToStart('filter'); }, 60);
+    setTimeout(function(){ resetToStart('filter'); }, 220);
+  });
+})();
+</script>

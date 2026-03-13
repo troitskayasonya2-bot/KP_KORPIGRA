@@ -1,0 +1,62 @@
+/* ===== БЛОК: Fix — крестик в попапе Тильды на мобилке + тёмный фон ===== */
+
+<style>
+/* ===== FIX: вернуть крестик в попапе Тильды на мобилке ===== */
+@media (max-width: 980px){
+
+  /* разные типы попапов в Тильде */
+  .t-popup__close,
+  .t-popup__close-wrapper,
+  .t702__close,
+  .t-popup__close-button{
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* делаем его поверх всего */
+  .t-popup__close,
+  .t702__close{
+    position: fixed !important;
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 10000000 !important;
+  }
+
+  /* иногда крестик есть, но его режет overflow */
+  .t-popup__container,
+  .t-popup__content{
+    overflow: visible !important;
+  }
+
+  /* чтобы крестик не налезал на контент */
+  .t-popup__container{
+    padding-top: 56px !important;
+  }
+}
+
+@media (max-width: 980px){
+
+  /* делаем верх попапа цельным тёмным */
+  .t-popup__container,
+  .t-popup__content{
+    background: #111 !important;
+  }
+
+  /* фон под safe-area */
+  .t-popup{
+    background: #111 !important;
+  }
+
+  /* контент формы — обратно белый */
+  .t-popup__container > *{
+    background: #fff !important;
+  }
+
+  /* убираем светлый зазор сверху */
+  .t-popup__container{
+    padding-top: calc(56px + env(safe-area-inset-top)) !important;
+  }
+}
+</style>

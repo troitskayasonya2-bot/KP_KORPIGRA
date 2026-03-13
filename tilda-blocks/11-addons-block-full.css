@@ -1,0 +1,1162 @@
+/* ===== БЛОК: «Что еще может понадобиться» — сетка, карточки, модалка, JS (фильтр + выбор из меню) ===== */
+
+<style>
+/* ====== KORPIGRA: Addons grid for #rec1817679231 (CLEAN + MOBILE FREE SCROLL + MODAL TOP) ====== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* Работает и по id блока Tilda (#rec...), и по нашему id (#kgAddonsRoot) */
+#rec1817679231,
+#rec1817679231 *,
+#kgAddonsRoot,
+#kgAddonsRoot *{ box-sizing:border-box; }
+
+#rec1817679231,
+#kgAddonsRoot{
+  --accent:#7070EE;
+  --accent2:#FFD400;
+  --dark:#2B2927;
+  --shadow: 0 18px 50px rgba(43,41,39,.12);
+  --shadowHover: 0 26px 70px rgba(43,41,39,.18);
+  --strokeGrey: rgba(43,41,39,.18);
+  font-family: "Montserrat", Arial, sans-serif;
+  background: transparent !important;
+}
+
+/* Как в блоке игр: все тексты — Montserrat */
+#rec1817679231 .kg-addons,
+#rec1817679231 .kg-addons *,
+#kgAddonsRoot,
+#kgAddonsRoot *{
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+/* ВАЖНО: Zero Block должен расти под контент, иначе видны только 3 карточки */
+#rec1817679231,
+#kgAddonsRoot{
+  min-height: 0 !important;
+  height: auto !important;
+}
+#rec1817679231 .t396__artboard,
+#rec1817679231 .t396__carrier,
+#rec1817679231 .t396__filter{
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#rec1817679231 .kg-addons,
+#kgAddonsRoot{
+  background: transparent !important;
+  padding: 10px 0 20px;
+}
+
+#rec1817679231 .kg-wrap,
+#kgAddonsRoot .kg-wrap{
+  width: min(1260px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 10px;
+}
+
+#rec1817679231 .kg-grid,
+#kgAddonsRoot .kg-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:36px;
+}
+@media (max-width:1200px){
+  #rec1817679231 .kg-grid,
+  #kgAddonsRoot .kg-grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap:28px;
+  }
+}
+
+#rec1817679231 .kg-card,
+#kgAddonsRoot .kg-card{
+  position: relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius:30px !important;
+  overflow:hidden !important;
+  box-shadow: var(--shadow) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+#rec1817679231 .kg-card:hover,
+#kgAddonsRoot .kg-card:hover{
+  transform: translateY(-6px) translateZ(0);
+  box-shadow: var(--shadowHover);
+}
+@media (max-width:980px){
+  #rec1817679231 .kg-card:hover,
+  #kgAddonsRoot .kg-card:hover{ transform: translateZ(0); }
+}
+
+/* Блок фото: фиксированные пропорции 4:3, формат фото не влияет на карточку (как в играх) */
+#rec1817679231 .kg-media,
+#kgAddonsRoot .kg-media{
+  position: relative !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  display: block !important;
+  aspect-ratio: 4/3 !important;
+  min-height: 0 !important;
+  background:#f3f3f8 !important;
+  border-radius: 30px 30px 0 0 !important;
+  overflow:hidden !important;
+  /* fallback для старых браузеров (Windows): высота от ширины, не от фото */
+  padding-bottom: 75% !important;
+  height: 0 !important;
+}
+@supports (aspect-ratio: 4/3){
+  #rec1817679231 .kg-media,
+  #kgAddonsRoot .kg-media{
+    padding-bottom: 0 !important;
+    height: auto !important;
+  }
+}
+#rec1817679231 .kg-media img,
+#rec1817679231 .kg-media .kg-img1,
+#kgAddonsRoot .kg-media img,
+#kgAddonsRoot .kg-media .kg-img1{
+  position:absolute !important;
+  top:0 !important;
+  left:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display:block !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+#rec1817679231 .kg-media .kg-img1,
+#kgAddonsRoot .kg-media .kg-img1{ opacity:1; }
+
+#rec1817679231 .kg-badge,
+#kgAddonsRoot .kg-badge{
+  position:absolute !important;
+  top:14px !important;
+  left:14px !important;
+  z-index:3 !important;
+  padding:7px 12px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:.6px;
+  text-transform: uppercase;
+  background:#fff !important;
+  color:#2B2927 !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+#rec1817679231 .kg-badge--right,
+#kgAddonsRoot .kg-badge--right{ left:auto !important; right:14px !important; }
+#rec1817679231 .kg-badge.hit,
+#kgAddonsRoot .kg-badge.hit{ background:var(--accent2) !important; }
+
+#rec1817679231 .kg-body,
+#kgAddonsRoot .kg-body{
+  position: relative !important;
+  flex: 1 1 auto !important;
+  padding:18px 20px 20px !important;
+  background:#fff !important;
+  border:1.5px solid var(--strokeGrey) !important;
+  border-top:none !important;
+  border-radius: 0 0 30px 30px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+}
+
+/* Обёртка заголовок+цена: высота под 2 строки заголовка + цена — описание у всех на одном уровне; «по запросу» сразу под заголовком */
+#rec1817679231 .kg-card-header,
+#kgAddonsRoot .kg-card-header{
+  min-height: 6.5em !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+#rec1817679231 .kg-title,
+#kgAddonsRoot .kg-title{
+  margin:0 0 10px !important;
+  font-weight:800 !important;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height:1.08;
+  color:#2B2927 !important;
+}
+#rec1817679231 .kg-priceRow,
+#kgAddonsRoot .kg-priceRow{ margin:0 0 10px !important; }
+#rec1817679231 .kg-price,
+#kgAddonsRoot .kg-price{
+  font-weight:800 !important;
+  font-size:18px !important;
+  color: var(--accent) !important;
+}
+#rec1817679231 .kg-short,
+#kgAddonsRoot .kg-short{
+  margin:0 0 18px !important;
+  font-weight:500 !important;
+  font-size:14px !important;
+  line-height:1.45;
+  color: rgba(43,41,39,.72) !important;
+}
+
+#rec1817679231 .kg-actions,
+#kgAddonsRoot .kg-actions{
+  margin-top:auto !important;
+  display:flex !important;
+  gap:14px !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#rec1817679231 .kg-btn,
+#kgAddonsRoot .kg-btn{
+  appearance:none;
+  border:0;
+  cursor:pointer;
+  border-radius:16px;
+  padding:12px 24px;
+  font-weight:800;
+  font-size:14px;
+  line-height:1;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+#rec1817679231 .kg-btn--more,
+#kgAddonsRoot .kg-btn--more{
+  background: var(--accent) !important;
+  color:#fff !important;
+  box-shadow:0 14px 30px rgba(112,112,238,.28);
+  width:auto !important;
+  padding: 14px 130px !important;
+}
+@media (hover:hover){
+  #rec1817679231 .kg-btn--more:hover,
+  #kgAddonsRoot .kg-btn--more:hover{ filter: brightness(1.05); }
+}
+#rec1817679231 .kg-btn--more:active,
+#kgAddonsRoot .kg-btn--more:active{ transform: translateY(1px); }
+
+@media (max-width:760px){
+  /* Блок на всю ширину: карточки при скролле уходят в край экрана, не обрезаются */
+  #rec1817679231 .kg-addons,
+  #kgAddonsRoot{
+    position: relative !important;
+    margin: 0 !important;
+    padding: 12px 0 20px !important;
+    border-radius: 28px !important;
+    background: transparent !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #rec1817679231 .kg-addons::before,
+  #kgAddonsRoot::before{
+    content:"";
+    position:absolute;
+    inset: -14px -14px -14px -14px;
+    background: rgba(255,255,255,.75);
+    border-radius: 32px;
+    z-index: 0;
+    pointer-events:none !important;
+    filter: blur(10px);
+    transform: translateZ(0);
+  }
+  #rec1817679231 .kg-addons::after,
+  #kgAddonsRoot::after{
+    content:"";
+    position:absolute;
+    left:-28px;
+    right:-28px;
+    top:-26px;
+    height:56px;
+    z-index: 1;
+    pointer-events:none !important;
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 35%, rgba(255,255,255,.75) 75%, rgba(255,255,255,.75) 100%);
+    filter: blur(14px);
+    transform: translateZ(0);
+  }
+  #rec1817679231 .kg-wrap,
+  #kgAddonsRoot .kg-wrap{
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  /* Горизонтальный скролл на всю ширину; отступы только внутри контента (первая/последняя карточка не впритык к краю) */
+  #rec1817679231 .kg-grid,
+  #kgAddonsRoot .kg-grid{
+    display:flex !important;
+    overflow-x:auto !important;
+    overflow-y:visible !important;
+    -webkit-overflow-scrolling: touch;
+    gap:14px !important;
+    padding: 12px 12px 14px 12px !important;
+    scroll-snap-type: none !important;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    background: transparent !important;
+    border: 0 !important;
+    width: 100% !important;
+  }
+  #rec1817679231 .kg-grid::-webkit-scrollbar,
+  #kgAddonsRoot .kg-grid::-webkit-scrollbar{ display:none; }
+  /* Убираем псевдо-отступы — используем padding у грида выше */
+  #rec1817679231 .kg-grid::before,
+  #rec1817679231 .kg-grid::after,
+  #kgAddonsRoot .kg-grid::before,
+  #kgAddonsRoot .kg-grid::after{ display:none !important; }
+  /* Высота карточек через svh — не меняется при скролле (адресная строка браузера не влияет) */
+  #rec1817679231 .kg-card,
+  #kgAddonsRoot .kg-card{
+    flex: 0 0 calc(100vw - 24px) !important;
+    flex-shrink: 0 !important;
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    height: calc(100vh - 130px) !important;
+    height: calc(100svh - 130px) !important;
+    min-height: calc(100vh - 130px) !important;
+    min-height: calc(100svh - 130px) !important;
+    box-shadow: 0 14px 38px rgba(43,41,39,.10) !important;
+  }
+  #rec1817679231 .kg-card .kg-body,
+  #kgAddonsRoot .kg-card .kg-body{
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border: 1px solid rgba(43,41,39,.10) !important;
+  }
+  #rec1817679231 .kg-card .kg-card-header,
+  #kgAddonsRoot .kg-card .kg-card-header{ flex: 0 0 auto !important; }
+  #rec1817679231 .kg-card .kg-short,
+  #kgAddonsRoot .kg-card .kg-short{
+    flex: 0 0 auto !important;
+    margin-top: auto !important;
+    margin-bottom: 18px !important;
+  }
+  #rec1817679231 .kg-actions,
+  #kgAddonsRoot .kg-actions{ flex: 0 0 auto !important; align-items: stretch !important; }
+  #rec1817679231 .kg-actions .kg-btn--more,
+  #kgAddonsRoot .kg-actions .kg-btn--more{
+    display:block !important;
+    width:100% !important;
+    min-width:100% !important;
+    padding: 16px 0 !important;
+    align-self: stretch !important;
+    text-align:center !important;
+  }
+}
+
+#rec1817679231,
+#kgAddonsRoot{ margin-bottom:80px; }
+@media (max-width:760px){ #rec1817679231, #kgAddonsRoot{ margin-bottom:48px; } }
+
+#rec1817679231 .kg-sectionTitle,
+#kgAddonsRoot .kg-sectionTitle{
+  margin: 0 0 20px 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.15;
+  color: var(--dark);
+  text-align: left;
+}
+@media (max-width: 980px){
+  #rec1817679231 .kg-sectionTitle,
+  #kgAddonsRoot .kg-sectionTitle{
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (max-width: 760px){
+  #rec1817679231 .kg-sectionTitle,
+  #kgAddonsRoot .kg-sectionTitle{ margin-bottom: 14px; }
+}
+
+/* MODAL (работает по #rec и по #kgAddonsRoot) */
+#rec1817679231 .kg-modal,
+#kgAddonsRoot .kg-modal{
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display:none;
+}
+#rec1817679231 .kg-modal.is-open,
+#kgAddonsRoot .kg-modal.is-open{ display:block; }
+
+#rec1817679231 .kg-backdrop,
+#kgAddonsRoot .kg-backdrop{
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+#rec1817679231 .kg-dialog,
+#kgAddonsRoot .kg-dialog{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: min(1080px, calc(100vw - 40px));
+  max-height: calc(100vh - 60px);
+  background:#fff;
+  border-radius: 30px;
+  overflow:hidden;
+  box-shadow: 0 30px 90px rgba(0,0,0,.35);
+  z-index: 2147483647 !important;
+}
+
+#rec1817679231 .kg-close,
+#kgAddonsRoot .kg-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:0;
+  cursor:pointer;
+  background: rgba(43,41,39,.08);
+  color:#2B2927;
+  font-size:22px;
+  z-index: 2147483647 !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  padding:0;
+}
+#rec1817679231 .kg-close:hover,
+#kgAddonsRoot .kg-close:hover{ background: rgba(43,41,39,.12); }
+
+#rec1817679231 .kg-modalgrid,
+#kgAddonsRoot .kg-modalgrid{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  min-height: 520px;
+}
+@media (max-width: 980px){
+  #rec1817679231 .kg-modalgrid,
+  #kgAddonsRoot .kg-modalgrid{ grid-template-columns: 1fr; }
+}
+
+#rec1817679231 .kg-left,
+#kgAddonsRoot .kg-left{ position:relative; background:#f6f6fb; }
+#rec1817679231 .kg-right,
+#kgAddonsRoot .kg-right{ padding: 28px 28px 26px; text-align:left; }
+
+#rec1817679231 .kg-mtitle,
+#kgAddonsRoot .kg-mtitle{
+  margin: 0 0 14px;
+  font-weight:800;
+  font-size:34px;
+  line-height:1.1;
+  color:#2B2927;
+}
+#rec1817679231 .kg-mprice,
+#kgAddonsRoot .kg-mprice{
+  font-weight:800;
+  font-size:22px;
+  line-height:1.1;
+  color: var(--accent);
+  margin: 14px 0 14px;
+}
+#rec1817679231 .kg-mtext .kg-longLabel,
+#kgAddonsRoot .kg-mtext .kg-longLabel{
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  display: block;
+}
+/* Текст в открытой карточке — такой же размер/стиль, как краткий текст в закрытой */
+#rec1817679231 .kg-mtext,
+#kgAddonsRoot .kg-mtext{
+  margin-top: 12px;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: rgba(43,41,39,.72) !important;
+  text-align:left;
+}
+#rec1817679231 .kg-mtext .kg-longText,
+#kgAddonsRoot .kg-mtext .kg-longText{
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: rgba(43,41,39,.72) !important;
+}
+
+#rec1817679231 .kg-gallery,
+#kgAddonsRoot .kg-gallery{
+  position: relative;
+  width:100%;
+  height:100%;
+  min-height: 520px;
+}
+@media (max-width: 980px){
+  #rec1817679231 .kg-gallery,
+  #kgAddonsRoot .kg-gallery{ min-height: 320px; }
+}
+#rec1817679231 .kg-slide,
+#kgAddonsRoot .kg-slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition: opacity .25s ease;
+}
+#rec1817679231 .kg-slide.is-active,
+#kgAddonsRoot .kg-slide.is-active{ opacity:1; }
+#rec1817679231 .kg-slide img,
+#kgAddonsRoot .kg-slide img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+}
+
+#rec1817679231 .kg-nav,
+#kgAddonsRoot .kg-nav{
+  position:absolute;
+  top:50%;
+  transform: translateY(-50%);
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:0;
+  cursor:pointer;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+  color:#2B2927;
+  font-size:18px;
+  z-index:4;
+}
+#rec1817679231 .kg-nav:hover,
+#kgAddonsRoot .kg-nav:hover{ background:#fff; }
+#rec1817679231 .kg-nav.prev,
+#kgAddonsRoot .kg-nav.prev{ left:16px; }
+#rec1817679231 .kg-nav.next,
+#kgAddonsRoot .kg-nav.next{ right:16px; }
+/* Везде одно фото — стрелки галереи в попапе не показываем */
+#rec1817679231 .kg-gallery .kg-nav,
+#kgAddonsRoot .kg-gallery .kg-nav,
+#kgAModal .kg-gallery .kg-nav{
+  display: none !important;
+}
+
+@media (max-width:760px){
+  #rec1817679231 .kg-dialog,
+  #kgAddonsRoot .kg-dialog{
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  #rec1817679231 .kg-modalgrid,
+  #kgAddonsRoot .kg-modalgrid{
+    display:flex !important;
+    flex-direction:column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  #rec1817679231 .kg-left,
+  #kgAddonsRoot .kg-left{
+    flex: 0 0 auto !important;
+    height: 34vh !important;
+    max-height: 34vh !important;
+  }
+  #rec1817679231 .kg-gallery,
+  #kgAddonsRoot .kg-gallery{
+    height: 34vh !important;
+    min-height: 0 !important;
+  }
+  #rec1817679231 .kg-right,
+  #kgAddonsRoot .kg-right{
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 18px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    text-align: left !important;
+  }
+  #rec1817679231 .kg-mtitle,
+  #kgAddonsRoot .kg-mtitle{ margin: 0 0 8px !important; text-align:left !important; }
+  #rec1817679231 .kg-mprice,
+  #kgAddonsRoot .kg-mprice{ margin: 0 0 10px !important; text-align:left !important; }
+  #rec1817679231 .kg-mtext,
+  #kgAddonsRoot .kg-mtext{ margin: 0 !important; text-align:left !important; }
+  #rec1817679231 .kg-modal.is-open .kg-close,
+  #kgAddonsRoot .kg-modal.is-open .kg-close{
+    color: #fff !important;
+    background: #7070EE !important;
+  }
+}
+
+html.kg-modal-open .t450,
+html.kg-modal-open .t228,
+html.kg-modal-open .t456,
+html.kg-modal-open .t-header,
+html.kg-modal-open .t-records,
+html.kg-modal-open .t706__carrier{ z-index: 1 !important; }
+
+/* Шрифт как во всей работе: модалка при открытии в body, задаём Montserrat явно */
+#kgAModal,
+#kgAModal *{
+  font-family: "Montserrat", Arial, sans-serif !important;
+}
+#kgAModal.kg-modal{
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display:none;
+}
+#kgAModal.kg-modal.is-open{ display:block !important; }
+#kgAModal .kg-backdrop{
+  position:absolute !important;
+  inset:0 !important;
+  background: rgba(0,0,0,.55) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+#kgAModal .kg-dialog{
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  transform: translate(-50%,-50%) !important;
+  width: min(1080px, calc(100vw - 40px)) !important;
+  max-height: calc(100vh - 60px) !important;
+  background:#fff !important;
+  border-radius: 30px !important;
+  overflow:hidden !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,.35) !important;
+}
+#kgAModal .kg-close{
+  position:absolute !important;
+  top:14px !important;
+  right:14px !important;
+  width:42px !important;
+  height:42px !important;
+  border-radius:999px !important;
+  border:0 !important;
+  cursor:pointer !important;
+  background: rgba(43,41,39,.08) !important;
+  color:#2B2927 !important;
+  font-size:22px !important;
+  z-index:5 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  line-height:1 !important;
+  padding:0 !important;
+}
+#kgAModal .kg-close:hover{ background: rgba(43,41,39,.12) !important; }
+#kgAModal .kg-modalgrid{
+  display:grid !important;
+  grid-template-columns: 1.05fr .95fr !important;
+  min-height: 520px !important;
+}
+@media (max-width: 980px){
+  #kgAModal .kg-modalgrid{ grid-template-columns: 1fr !important; }
+}
+#kgAModal .kg-left{ position:relative !important; background:#f6f6fb !important; }
+#kgAModal .kg-right{ padding: 28px 28px 26px !important; text-align:left !important; }
+#kgAModal .kg-mtitle{
+  margin: 0 0 14px !important;
+  font-weight:800 !important;
+  font-size:34px !important;
+  line-height:1.1 !important;
+  color:#2B2927 !important;
+}
+#kgAModal .kg-mprice{
+  font-weight:800 !important;
+  font-size:22px !important;
+  line-height:1.1 !important;
+  color: #7070EE !important;
+  margin: 14px 0 14px !important;
+}
+#kgAModal .kg-longLabel{
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+#kgAModal .kg-mtext{
+  margin-top: 14px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: rgba(43,41,39,.88) !important;
+  text-align:left !important;
+}
+#kgAModal .kg-gallery{
+  position: relative !important;
+  width:100% !important;
+  height:100% !important;
+  min-height: 520px !important;
+}
+@media (max-width: 980px){
+  #kgAModal .kg-gallery{ min-height: 320px !important; }
+}
+#kgAModal .kg-slide{
+  position:absolute !important;
+  inset:0 !important;
+  opacity:0 !important;
+  transition: opacity .25s ease !important;
+}
+#kgAModal .kg-slide.is-active{ opacity:1 !important; }
+#kgAModal .kg-slide img{
+  width:100% !important;
+  height:100% !important;
+  object-fit: cover !important;
+  display:block !important;
+  pointer-events: none !important;
+}
+#kgAModal .kg-nav{
+  position:absolute !important;
+  top:50% !important;
+  transform: translateY(-50%) !important;
+  width:44px !important;
+  height:44px !important;
+  border-radius:999px !important;
+  border:0 !important;
+  cursor:pointer !important;
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18) !important;
+  color:#2B2927 !important;
+  font-size:18px !important;
+  z-index:4 !important;
+}
+#kgAModal .kg-nav:hover{ background:#fff !important; }
+#kgAModal .kg-nav.prev{ left:16px !important; }
+#kgAModal .kg-nav.next{ right:16px !important; }
+@media (max-width:760px){
+  #kgAModal .kg-dialog{
+    top:0 !important;
+    left:0 !important;
+    transform:none !important;
+    width:100vw !important;
+    height:100vh !important;
+    max-height:100vh !important;
+    border-radius:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  #kgAModal .kg-modalgrid{
+    display:flex !important;
+    flex-direction:column !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+  }
+  #kgAModal .kg-left{
+    flex:0 0 auto !important;
+    height:34vh !important;
+    max-height:34vh !important;
+  }
+  #kgAModal .kg-gallery{ height:34vh !important; min-height:0 !important; }
+  #kgAModal .kg-right{
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 12px 18px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    text-align:left !important;
+  }
+  #kgAModal.is-open .kg-close{
+    color: #fff !important;
+    background: #7070EE !important;
+  }
+}
+</style>
+
+<section class="kg-addons" id="kgAddonsRoot">
+  <div class="kg-wrap">
+    <h2 class="kg-sectionTitle">Что еще может понадобиться?</h2>
+    <div class="kg-grid" id="kgAddonsGrid">
+
+      <!-- 1. Координатор -->
+      <article class="kg-card" data-a-title="Координатор" data-a-price="от 15 000₽/час" data-a-short="Единая точка связи с заказчиком, площадкой и подрядчиками. Организация всех процессов мероприятия." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Коммуникация с заказчиком, площадкой и творческими группами. Организация креативных, производственных, логистических и административных процессов: один ответственный человек на связи, всё под контролем.</div></div>" data-a-images="https://static.tildacdn.com/tild3634-3231-4261-b132-623464356230/image4.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3634-3231-4261-b132-623464356230/image4.png" alt="Координатор"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Координатор</h3><div class="kg-priceRow"><div class="kg-price">от 15 000₽/час</div></div></div>
+          <div class="kg-short">Единая точка связи с заказчиком, площадкой и подрядчиками. Организация всех процессов мероприятия.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 2. Ассистент -->
+      <article class="kg-card" data-a-title="Ассистент" data-a-price="от 5 000₽/час" data-a-short="Играет с выбывшими из мафии в отдельную игру, чтобы никто не скучал и не отвлекал оставшихся в игре." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Сотрудник, который проводит другую интересную игру с выбывшими участниками мафии. Выбывшие не скучают и не мешают игрокам, оставшимся в основной игре. Комфортно и для «живых», и для «мёртвых».</div></div>" data-a-images="https://static.tildacdn.com/tild3833-3137-4133-b731-633962613838/image65432.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3833-3137-4133-b731-633962613838/image65432.png" alt="Ассистент"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Ассистент</h3><div class="kg-priceRow"><div class="kg-price">от 5 000₽/час</div></div></div>
+          <div class="kg-short">Играет с выбывшими из мафии в отдельную игру, чтобы никто не скучал и не отвлекал оставшихся в игре.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 3. Фотограф -->
+      <article class="kg-card" data-a-title="Фотограф" data-a-price="от 8 000₽/час" data-a-short="Профессиональная съёмка мероприятия: живые эмоции, портреты, общие кадры. Готовый контент для соцсетей и архива." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Профессиональная фотосъёмка мероприятия: репортаж, портреты участников, ключевые моменты игр. Получаете обработанные фото для соцсетей, корпоративного архива и отчётов.</div></div>" data-a-images="https://static.tildacdn.com/tild6165-3939-4361-b832-333035313135/c76de4d70a9411f1bdec.jpg">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild6165-3939-4361-b832-333035313135/c76de4d70a9411f1bdec.jpg" alt="Фотограф"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Фотограф</h3><div class="kg-priceRow"><div class="kg-price">от 8 000₽/час</div></div></div>
+          <div class="kg-short">Профессиональная съёмка мероприятия: живые эмоции, портреты, общие кадры. Готовый контент для соцсетей и архива.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 4. Ведущий -->
+      <article class="kg-card" data-a-title="Ведущий" data-a-price="от 30 000₽/час" data-a-short="Ведущий всего мероприятия: подготовит программу вечера под ваш запрос, свяжет блоки и держит темп и настроение." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Ведущий всего мероприятия. Подготовит программу вечера под запрос: свяжет игры, банкет и активности в единый сценарий, держит темп, вовлекает гостей и создаёт атмосферу.</div></div>" data-a-images="https://static.tildacdn.com/tild6534-3465-4364-b730-333333643236/photo_2026-02-20_192.jpeg">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild6534-3465-4364-b730-333333643236/photo_2026-02-20_192.jpeg" alt="Ведущий"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Ведущий</h3><div class="kg-priceRow"><div class="kg-price">от 30 000₽/час</div></div></div>
+          <div class="kg-short">Ведущий всего мероприятия: подготовит программу вечера под ваш запрос, свяжет блоки и держит темп и настроение.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 5. Брендирование -->
+      <article class="kg-card" data-a-title="Брендирование" data-a-price="от 20 000₽" data-a-short="Оформление игры по вашему брендбуку: цвета, логотипы, стиль. Мероприятие выглядит как часть вашей компании." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Брендирование игры по брендбуку: мы адаптируем визуал игры под фирменный стиль вашей компании — цвета, логотипы, шрифты. Материалы, реквизит и оформление площадки будут узнаваемо вашими. Идеально для корпоративов и презентаций.</div></div>" data-a-images="https://static.tildacdn.com/tild3432-3161-4438-b366-316465663733/A6fZyYO1lH3PRT_Bbt0-.jpg">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3432-3161-4438-b366-316465663733/A6fZyYO1lH3PRT_Bbt0-.jpg" alt="Брендирование"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Брендирование</h3><div class="kg-priceRow"><div class="kg-price">от 20 000₽</div></div></div>
+          <div class="kg-short">Оформление игры по вашему брендбуку: цвета, логотипы, стиль. Мероприятие выглядит как часть вашей компании.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 6. Видеограф -->
+      <article class="kg-card" data-a-title="Видеограф" data-a-price="от 12 000₽/час" data-a-short="Съёмка видео с мероприятия: клип для соцсетей, ролик для отчёта или полноценный фильм о событии." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Съёмка видео контента с мероприятия: короткие ролики для соцсетей, отчётный фильм или полноценный видеодневник события. Монтаж и цветокоррекция под задачу.</div></div>" data-a-images="https://static.tildacdn.com/tild3737-3432-4031-a663-646538353263/56.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3737-3432-4031-a663-646538353263/56.png" alt="Видеограф"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Видеограф</h3><div class="kg-priceRow"><div class="kg-price">от 12 000₽/час</div></div></div>
+          <div class="kg-short">Съёмка видео с мероприятия: клип для соцсетей, ролик для отчёта или полноценный фильм о событии.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 7. Кастомизация -->
+      <article class="kg-card" data-a-title="Кастомизация" data-a-price="от 25 000₽" data-a-short="Сюжетная настройка игры под вашу компанию: свои вопросы, треки и сюжет. Игра становится «вашей»." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Сюжетная настройка игры. Добавляем вопросы, связанные с вашей компанией, вставляем ваши треки в музыкальные раунды, меняем сюжет и легенду под тематику мероприятия. Игра получается уникальной и запоминающейся.</div></div>" data-a-images="https://static.tildacdn.com/tild3735-3661-4337-a637-633564623134/image454545.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3735-3661-4337-a637-633564623134/image454545.png" alt="Кастомизация"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Кастомизация</h3><div class="kg-priceRow"><div class="kg-price">от 25 000₽</div></div></div>
+          <div class="kg-short">Сюжетная настройка игры под вашу компанию: свои вопросы, треки и сюжет. Игра становится «вашей».</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 8. Диджей -->
+      <article class="kg-card" data-a-title="Диджей" data-a-price="от 10 000₽/час" data-a-short="Профессиональный диджей на мероприятие: со своим оборудованием или под вашу технику. Музыка и атмосфера под контроль." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Работа профессионального диджея на мероприятии: с собственным оборудованием или под вашу аппаратуру. Музыкальный фон, сетки, подбор под формат вечера и запросы гостей.</div></div>" data-a-images="https://static.tildacdn.com/tild3064-3435-4534-a361-336365643230/image4545.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3064-3435-4534-a361-336365643230/image4545.png" alt="Диджей"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Диджей</h3><div class="kg-priceRow"><div class="kg-price">от 10 000₽/час</div></div></div>
+          <div class="kg-short">Профессиональный диджей на мероприятие: со своим оборудованием или под вашу технику. Музыка и атмосфера под контроль.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 9. Аренда оборудования -->
+      <article class="kg-card" data-a-title="Аренда оборудования" data-a-price="от 10 000₽" data-a-short="Предоставление в аренду любое оборудование для проведения игр — экран, колонки, микрофоны, микшерный пульт, свет." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Аренда оборудования для проведения игр и мероприятий: проекционный экран, колонки, микрофоны, микшерный пульт, световое оборудование. Подберём комплект под вашу площадку и формат мероприятия.</div></div>" data-a-images="https://static.tildacdn.com/tild3936-3833-4565-a432-363563373032/zvukovoe-oborudovani.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3936-3833-4565-a432-363563373032/zvukovoe-oborudovani.png" alt="Аренда оборудования"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Аренда оборудования</h3><div class="kg-priceRow"><div class="kg-price">от 10 000₽</div></div></div>
+          <div class="kg-short">Предоставление в аренду любое оборудование для проведения игр — экран, колонки, микрофоны, микшерный пульт, свет.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 10. Караоке -->
+      <article class="kg-card" data-a-title="Караоке" data-a-price="от 25 000₽" data-a-short="Работа профессионального музыканта с AST-машиной. Караоке-блок на вашем мероприятии." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Караоке на мероприятии: профессиональный музыкант с AST-машиной. Организуем караоке-блок под ваш формат — от душевных песен до конкурсов и шоу.</div></div>" data-a-images="https://static.tildacdn.com/tild3832-6331-4037-b037-616437336238/photo_2026-02-11_143.jpeg">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild3832-6331-4037-b037-616437336238/photo_2026-02-11_143.jpeg" alt="Караоке"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Караоке</h3><div class="kg-priceRow"><div class="kg-price">от 25 000₽</div></div></div>
+          <div class="kg-short">Работа профессионального музыканта с AST-машиной. Караоке-блок на вашем мероприятии.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+      <!-- 11. Подарочная колода «Мафия Драйв» (data-addon-filter="special") -->
+      <article class="kg-card" data-addon-filter="special" data-a-title="Подарочная колода «Мафия Драйв»" data-a-price="от 8 500₽" data-a-short="Печать колод карт для игры «Мафия Драйв». Уникальный сувенир с мероприятия — можно забрать с собой и играть снова." data-a-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Подарочная колода карт для игры «Мафия Драйв». Печатаем колоды по вашему заказу: дизайн под бренд или нейтральный стиль. Участники могут забрать колоду с собой — игра продолжается и после мероприятия.</div></div>" data-a-images="https://static.tildacdn.com/tild6139-6637-4338-b536-663134303265/DSC_0053_2_1.png">
+        <div class="kg-media"><img class="kg-img1" src="https://static.tildacdn.com/tild6139-6637-4338-b536-663134303265/DSC_0053_2_1.png" alt="Подарочная колода Мафия Драйв"></div>
+        <div class="kg-body">
+          <div class="kg-card-header"><h3 class="kg-title">Подарочная колода «Мафия Драйв»</h3><div class="kg-priceRow"><div class="kg-price">от 8 500₽</div></div></div>
+          <div class="kg-short">Печать колод карт для игры «Мафия Драйв». Уникальный сувенир с мероприятия — можно забрать с собой и играть снова.</div>
+          <div class="kg-actions"><button class="kg-btn kg-btn--more" type="button" data-a-more>Подробнее</button></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="kg-modal" id="kgAModal" aria-hidden="true">
+    <div class="kg-backdrop" data-a-close></div>
+    <div class="kg-dialog" role="dialog" aria-modal="true" aria-label="Подробнее об услуге">
+      <button class="kg-close" type="button" aria-label="Закрыть" data-a-close>×</button>
+      <div class="kg-modalgrid">
+        <div class="kg-left">
+          <div class="kg-gallery" id="kgAGallery">
+            <button class="kg-nav prev" type="button" aria-label="Предыдущее фото" data-a-prev>‹</button>
+            <button class="kg-nav next" type="button" aria-label="Следующее фото" data-a-next>›</button>
+            <div class="kg-slide is-active"><img alt=""></div>
+            <div class="kg-slide"><img alt=""></div>
+            <div class="kg-slide"><img alt=""></div>
+          </div>
+        </div>
+        <div class="kg-right">
+          <h3 class="kg-mtitle" id="kgATitle">Заголовок</h3>
+          <div class="kg-mprice" id="kgAPrice">Цена</div>
+          <div class="kg-mtext" id="kgAText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const REC_ID = 'rec1817679231';
+  const MODAL_ID = 'kgAModal';
+
+  function ready(fn){
+    if(document.readyState === 'complete' || document.readyState === 'interactive') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function(){
+    const rec = document.getElementById(REC_ID) || document.getElementById('kgAddonsRoot') || document.querySelector('.kg-addons');
+    if(!rec) return;
+
+    const modal = rec.querySelector('#' + MODAL_ID);
+    if(!modal) return;
+
+    if(modal.parentNode !== document.body){
+      document.body.appendChild(modal);
+    }
+
+    const grid = rec.querySelector('#kgAddonsGrid') || rec.querySelector('.kg-grid');
+    const cards = grid ? Array.from(grid.querySelectorAll('.kg-card')) : [];
+
+    const titleEl = modal.querySelector('#kgATitle');
+    const priceEl = modal.querySelector('#kgAPrice');
+    const textEl  = modal.querySelector('#kgAText');
+
+    const galleryHost = modal.querySelector('#kgAGallery');
+    const slides = galleryHost ? Array.from(galleryHost.querySelectorAll('.kg-slide')) : [];
+    const prevBtn = galleryHost ? galleryHost.querySelector('[data-a-prev]') : null;
+    const nextBtn = galleryHost ? galleryHost.querySelector('[data-a-next]') : null;
+
+    function parseImages(raw){
+      return String(raw || '')
+        .split(/[\|,]/g)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    (function fillClosedCards(){
+      cards.forEach(card=>{
+        const price = (card.getAttribute('data-a-price') || '').trim();
+        const short = (card.getAttribute('data-a-short') || '').trim();
+        const priceNode = card.querySelector('.kg-price');
+        const shortNode = card.querySelector('.kg-short');
+        if(priceNode) priceNode.textContent = price;
+        if(shortNode) shortNode.textContent = short;
+      });
+    })();
+
+    /* Фильтр из меню: «Все» или «Специальное предложение» (карточка колоды мафии с data-addon-filter="special") */
+    function applyAddonsFilter(addon){
+      addon = addon || 'all';
+      cards.forEach(function(card){
+        const isSpecial = card.getAttribute('data-addon-filter') === 'special';
+        const show = (addon === 'all') || (addon === 'special' && isSpecial);
+        card.style.setProperty('display', show ? '' : 'none', 'important');
+      });
+    }
+    window.addEventListener('kg:addonsFilter', function(e){
+      var d = (e && e.detail) ? e.detail : {};
+      applyAddonsFilter(d.addon || 'all');
+    });
+
+    /* Выбор доп. услуг из бокового меню (список «Все услуги»): показывать только выбранные по индексу */
+    function applyAddonsSelection(selectedIndices){
+      if(!Array.isArray(selectedIndices) || !cards.length) return;
+      cards.forEach(function(card, i){
+        var show = selectedIndices.indexOf(i) !== -1;
+        if(show){ card.style.removeProperty('display'); }
+        else { card.style.setProperty('display', 'none', 'important'); }
+      });
+    }
+    function syncFromMenuSelection(){
+      try {
+        var data = window.__kgAddonsSelection;
+        if(data && Array.isArray(data.selectedIndices)) applyAddonsSelection(data.selectedIndices);
+      } catch(e) {}
+    }
+    window.addEventListener('kg:addonsSelection', function(e){
+      var d = (e && e.detail) ? e.detail : {};
+      if(d && Array.isArray(d.selectedIndices)) applyAddonsSelection(d.selectedIndices);
+    });
+    syncFromMenuSelection();
+    setTimeout(syncFromMenuSelection, 100);
+    setTimeout(syncFromMenuSelection, 400);
+    setTimeout(syncFromMenuSelection, 900);
+
+    modal.addEventListener('click', function(e){
+      const img = e.target.closest('img');
+      if(img){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    const headerSelectors = ['.t450', '.t228', '.t456', '.t-header', '.t-menu', '.t706__carrier'];
+    const headerEls = [];
+    const headerPrev = new Map();
+
+    function collectHeaders(){
+      headerEls.length = 0;
+      headerSelectors.forEach(sel=>{
+        document.querySelectorAll(sel).forEach(el=>{
+          if(!headerEls.includes(el)) headerEls.push(el);
+        });
+      });
+    }
+    collectHeaders();
+
+    function disableHeaders(disable){
+      if(disable){
+        headerEls.forEach(el=>{
+          if(!headerPrev.has(el)){
+            headerPrev.set(el, {
+              z: el.style.zIndex,
+              pe: el.style.pointerEvents,
+              op: el.style.opacity,
+              tf: el.style.transform
+            });
+          }
+          el.style.zIndex = '0';
+          el.style.pointerEvents = 'none';
+          el.style.opacity = '0';
+          el.style.transform = 'translateZ(0)';
+        });
+      } else {
+        headerEls.forEach(el=>{
+          const prev = headerPrev.get(el);
+          if(!prev) return;
+          el.style.zIndex = prev.z;
+          el.style.pointerEvents = prev.pe;
+          el.style.opacity = prev.op;
+          el.style.transform = prev.tf;
+        });
+      }
+    }
+
+    let scrollY = 0;
+    function lockScroll(lock){
+      if(lock){
+        scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        document.documentElement.classList.add('kg-modal-open');
+        document.body.style.position = 'fixed';
+        document.body.style.top = (-scrollY) + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      } else {
+        document.documentElement.classList.remove('kg-modal-open');
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo(0, scrollY);
+      }
+    }
+
+    function openModal(){
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden','false');
+      modal.style.zIndex = '2147483647';
+      disableHeaders(true);
+      lockScroll(true);
+    }
+
+    function closeModal(){
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden','true');
+      lockScroll(false);
+      disableHeaders(false);
+    }
+
+    let galleryIndex = 0;
+    let galleryUrls = [];
+
+    function renderGallery(urls){
+      if(!slides.length || !galleryHost) return;
+      galleryUrls = (urls && urls.length) ? urls : [];
+      galleryIndex = 0;
+      const n = galleryUrls.length;
+      if(prevBtn) prevBtn.style.display = 'none';
+      if(nextBtn) nextBtn.style.display = 'none';
+      slides.forEach((slide, i)=>{
+        const img = slide.querySelector('img');
+        const src = galleryUrls[i] || '';
+        if(img) img.src = src;
+        slide.style.display = src ? '' : 'none';
+        slide.classList.toggle('is-active', i === 0 && !!galleryUrls[0]);
+      });
+      if(!galleryUrls[0] && slides[0]){
+        slides[0].style.display = '';
+        slides[0].classList.add('is-active');
+      }
+    }
+
+    function stepGallery(dir){
+      const n = galleryUrls.length;
+      if(n <= 1) return;
+      const visible = slides.filter(s => s.style.display !== 'none');
+      if(!visible.length) return;
+      visible.forEach(s => s.classList.remove('is-active'));
+      galleryIndex = (galleryIndex + dir + n) % n;
+      const target = slides[galleryIndex] || slides[0];
+      if(target){
+        target.style.display = '';
+        target.classList.add('is-active');
+      }
+    }
+
+    if(prevBtn) prevBtn.addEventListener('click', (e)=>{ e.preventDefault(); e.stopPropagation(); stepGallery(-1); });
+    if(nextBtn) nextBtn.addEventListener('click', (e)=>{ e.preventDefault(); e.stopPropagation(); stepGallery(+1); });
+
+    modal.addEventListener('click', (e)=>{
+      if(e.target.closest('[data-a-close]')) closeModal();
+    });
+
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+
+    if(grid){
+      grid.addEventListener('pointerup', function(e){
+        const btn = e.target.closest('[data-a-more]');
+        if(!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.kg-card');
+        if(!card) return;
+        const title = (card.getAttribute('data-a-title') ||
+                      (card.querySelector('.kg-title') ? card.querySelector('.kg-title').textContent : '') ||
+                      '').trim();
+        const price = (card.getAttribute('data-a-price') || '').trim();
+        const longHtml = card.getAttribute('data-a-long') || '';
+        const images = parseImages(card.getAttribute('data-a-images'));
+        if(titleEl) titleEl.textContent = title || '';
+        if(priceEl) priceEl.textContent = price || '—';
+        if(textEl) textEl.innerHTML = String(longHtml || '');
+        renderGallery(images);
+        openModal();
+      }, { passive: false });
+    }
+  });
+})();
+</script>

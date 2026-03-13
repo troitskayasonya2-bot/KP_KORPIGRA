@@ -1,0 +1,34 @@
+/* ===== БЛОК: Игры и активности — ЧАСТЬ 2a (секция + карточки HTML) ===== */
+<!-- ЧАСТЬ 2a: секция и карточки. Вставь в первый Zero-блок после стилей. Сразу под ним — блок с Частью 2b. -->
+<section class="kg-games kg-games-block" id="kgGamesRoot">
+  <div class="kg-wrap">
+    <h2 class="kg-sectionTitle">Игры и активности</h2>
+    <div class="kg-grid" id="kgGamesGrid">
+
+      <!-- Карточки игр: drive-loto, quiz-boom, music-battle, na-volne, bunker, mem-aces, common-opinion, not-games, intel-casino, mafia, cashflow, 2rooms, smart-city, stoker, karaoke-drive, all-at-once, troubleshooting, field-quest, supersila, hollywood, corp-battle, urgent-meeting, gadget-party -->
+
+      <article class="kg-card" data-id="drive-loto" data-order="1" data-type="music" data-format="offline" data-title="Музыкальное DRIVE Лото" data-desc="—" data-price="от 85 000р" data-priceinfo="Ведущий + реквизит + организация" data-pricepopup="<span class='kg-pricePopup__title'>Стоимость по количеству участников</span><p class='kg-pricePopup__prices'>до 20 чел. — 85 000 ₽<br>до 35 чел. — 95 000 ₽<br>до 50 чел. — 105 000 ₽<br>до 80 чел. — 155 000 ₽<br>до 100 чел. — 185 000 ₽<br>до 150 чел. — 235 000 ₽<br>более 150 чел. — +1 200 ₽/чел.</p>" data-short="Музыкальная лотерея, где любимые хиты сочетаются с азартом и шансом выиграть призы." data-video="https://rutube.ru/play/embed/33dbac85c9f85ce5714c8eedd8c294a4/" data-gallery="https://static.tildacdn.com/tild3433-6538-4665-a436-333663313264/IMG_9927.jpg,https://static.tildacdn.com/tild3135-3838-4832-a436-663938643435/B6C414B3-FA7B-432C-B.PNG,https://static.tildacdn.com/tild6664-3237-4833-a361-376637313639/IMG_8998.PNG" data-detail-gallery="https://static.tildacdn.com/tild3266-3436-4166-a664-643565346661/filled_06.png,https://static.tildacdn.com/tild6337-3562-4631-b263-626463393362/12345.png,https://static.tildacdn.com/tild3433-6538-4665-a436-333663313264/IMG_9927.jpg,https://static.tildacdn.com/tild3135-3838-4832-a436-663938643435/B6C414B3-FA7B-432C-B.PNG,https://static.tildacdn.com/tild6664-3237-4833-a361-376637313639/IMG_8998.PNG" data-long="<div class='kg-longSection'><div class='kg-longLabel'>Описание</div><div class='kg-longText'>Музыкальное лото — это игра, в которой участники угадывают песни и отмечают их в бланках, как в классическом лото. Формат быстро включает людей в процесс, создает атмосферу праздника и подходит для любых команд.</div></div><div class='kg-longSection'><div class='kg-longLabel'>Правила</div><div class='kg-longText'>У каждого участника есть карточка с названиями песен или исполнителей. Ведущий включает треки, а игроки отмечают совпадения. Побеждает тот, кто первым соберет нужную комбинацию по правилам раунда.</div></div><div class='kg-longSection'><div class='kg-longLabel'>Ход игры</div><div class='kg-longText'>Ведущий объясняет механику, раздает бланки, запускает раунды с разными условиями победы. Между раундами — быстрые интерактивы, комментарии, юмор и подогрев. Финал — награждение победителей и общий вайб «мы это сделали».</div></div><div class='kg-longMeta'><div class='kg-longMetaLine'><span>Формат проведения:</span> офлайн</div><div class='kg-longMetaLine'><span>Продолжительность:</span> 3 часа</div><div class='kg-longMetaLine'><span>Количество участников:</span> неограниченно</div><div class='kg-longMetaLine'><span><b>Тех.райдер:</b></span> требуется <span class='kg-longMetaHint' title='Подсказка' data-tooltip='ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ&#10;• Стабильный интернет.&#10;• Звуковая система (пульт, колонки, 2 микрофона).&#10;• Проектор или плазма с подключением по HDMI.&#10;• Посадочные места (стулья) и столы для команд.&#10;• Стол для ноутбука ведущего.'>!</span></div></div>">
+        <div class="kg-media">
+          <img src="https://static.tildacdn.com/tild3433-6538-4665-a436-333663313264/IMG_9927.jpg" alt="">
+          <span class="kg-badge kg-badge--right hit">HIT</span>
+        </div>
+        <div class="kg-body">
+          <h3 class="kg-title">Музыкальное DRIVE Лото</h3>
+          <div class="kg-priceRow"><div class="kg-price" data-p="от 85 000₽"></div></div>
+          <div class="kg-short" data-s="Музыкальная лотерея, где любимые хиты сочетаются с азартом и шансом выиграть призы."></div>
+          <p class="kg-meta">Формат: офлайн</p>
+          <p class="kg-desc">—</p>
+          <div class="kg-actions">
+            <button class="kg-btn kg-btn--more" data-action="more" type="button">Подробнее</button>
+            <button class="kg-btn kg-btn--video" data-action="video" type="button">Посмотреть видео</button>
+          </div>
+          <p class="kg-meta kg-techRider">Тех.райдер: требуется <span class="kg-longMetaHint" title="Подсказка" data-tooltip="ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ&#10;• Стабильный интернет.&#10;• Звуковая система (пульт, колонки, 2 микрофона).&#10;• Проектор или плазма с подключением по HDMI.&#10;• Посадочные места (стулья) и столы для команд.&#10;• Стол для ноутбука ведущего.">!</span></p>
+        </div>
+      </article>
+
+      <!-- Полный список карточек (23 шт.): drive-loto, quiz-boom, music-battle, na-volne, bunker, mem-aces, common-opinion, not-games, intel-casino, mafia, cashflow, 2rooms, smart-city, stoker, karaoke-drive, all-at-once, troubleshooting, field-quest, supersila, hollywood, corp-battle, urgent-meeting, gadget-party -->
+      <!-- ВАЖНО: Вставь сюда полный HTML всех карточек из своего сообщения. Структура каждой: <article class="kg-card" data-id="..." data-type="..." data-format="..." ...> + kg-media, kg-body, kg-actions. -->
+
+    </div>
+  </div>
+</section>

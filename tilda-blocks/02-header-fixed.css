@@ -1,0 +1,245 @@
+/* ===== БЛОК: Фиксированная шапка — логотип, контакты, кнопка «Заказать» ===== */
+
+<style>
+:root{
+  --kg-accent:#7070EE;
+  --kg-dark:#2B2927;
+  --kg-muted: rgba(43,41,39,.78);
+  --kg-header-w:1240px;
+  --kg-z:2147483647;
+}
+
+/* FIXED WRAPPER */
+.kg-header{
+  position:fixed;
+  top:12px;
+  left:0; right:0;
+  z-index:var(--kg-z) !important;
+  pointer-events:none;
+}
+
+/* INNER BAR */
+.kg-header .kg-header__inner{
+  pointer-events:auto;
+  width: min(var(--kg-header-w), calc(100% - 32px)) !important;
+  margin: 0 auto !important;
+
+  height:76px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+
+  padding:10px 18px 10px 18px !important;
+  box-sizing:border-box !important;
+
+  background: rgba(255,255,255,.72) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+
+  border: 1px solid rgba(112,112,238,.22) !important;
+  border-radius:22px !important;
+
+  box-shadow: 0 18px 50px rgba(43,41,39,.10),
+              0 0 0 1px rgba(255,255,255,.20) inset !important;
+}
+
+/* LOGO */
+.kg-header .kg-header__logo{
+  display:flex !important;
+  align-items:center !important;
+  flex:1 1 auto !important;
+}
+.kg-header .kg-header__logo img{
+  height:34px !important;
+}
+
+/* RIGHT GROUP: отступ между контактами и кнопкой = 18px (как от кнопки до края) */
+.kg-header .kg-header__right{
+  display:flex !important;
+  align-items:center !important;
+  gap:18px !important;
+}
+
+/* CONTACTS (DESKTOP ONLY) */
+.kg-header .kg-header__contacts{
+  height:34px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  align-items:flex-end !important;
+
+  font-family:"Montserrat", Arial, sans-serif !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  line-height:1 !important;
+  color:var(--kg-muted) !important;
+}
+.kg-header .kg-header__contacts a{
+  color:var(--kg-muted) !important;
+  text-decoration:none !important;
+}
+
+/* BUTTON */
+.kg-header .kg-header__btn{
+  height:48px !important;
+  padding:0 70px !important;
+  border-radius:999px !important;
+  border:0 !important;
+
+  background:var(--kg-accent) !important;
+  color:#fff !important;
+
+  font-family:"Montserrat", Arial, sans-serif !important;
+  font-weight:800 !important;
+  font-size:16px !important;
+
+  cursor:pointer !important;
+  box-shadow:0 14px 30px rgba(112,112,238,.28) !important;
+}
+
+/* OFFSET */
+body{ padding-top:100px !important; }
+
+/* ===== MOBILE / TABLET ===== */
+@media (max-width:980px){
+  .kg-header{ top:6px !important; }
+
+  .kg-header .kg-header__inner{
+    width: calc(100% - 32px) !important;
+    height:64px !important;
+    padding:8px 10px 8px 12px !important;
+    border-radius:18px !important;
+  }
+
+  .kg-header .kg-header__logo img{
+    height:20px !important;
+  }
+
+  .kg-header .kg-header__btn{
+    height:40px !important;
+    padding:0 26px !important;
+    font-size:14px !important;
+    border-radius:16px !important;
+  }
+
+  body{ padding-top:82px !important; }
+
+  /* ???? ВАЖНО: ПРАВИЛЬНО скрываем контакты */
+  .kg-header .kg-header__contacts{
+    display:none !important;
+  }
+}
+/* ===== HARD FIX: mobile header full width ===== */
+@media (max-width: 980px){
+  /* 1) фиксируем саму шапку на весь экран */
+  html body .kg-header{
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+
+  /* 2) снимаем любые max/min ограничения и "магические" min() */
+  html body .kg-header .kg-header__inner{
+    width: calc(100vw - 20px) !important; /* как у твоих блоков */
+    max-width: calc(100vw - 20px) !important;
+    min-width: 0 !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    /* на случай, если где-то прилетает transform, который "съедает" ширину */
+    transform: none !important;
+  }
+
+  /* 3) контакты скрываем ещё раз, без шансов */
+  html body .kg-header__contacts{
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+}
+/* Фикс вертикального выравнивания текста в кнопке */
+.kg-header__btn{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  line-height: 1 !important;          /* убирает "подпрыгивание" */
+  white-space: nowrap !important;     /* чтобы "Заказать" не ломалось */
+  vertical-align: middle !important;
+}
+
+/* если у кнопки задана высота, то вот так ещё стабильнее */
+.kg-header__btn{
+  min-height: 44px;                   /* можешь поменять под свой дизайн */
+  padding: 0 18px;                    /* или оставь свои */
+}
+
+/* При открытом попапе: на вебе шапка уходит за попап и неактивна, на мобилке — полностью скрыта */
+body.kg-popup-open .kg-header{
+  z-index: 9999 !important;  /* ниже модалки (99999), остаётся видимой сзади */
+  pointer-events: none !important;
+}
+@media (max-width: 760px){
+  body.kg-popup-open .kg-header{
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+</style>
+
+<div class="kg-header" role="banner">
+  <div class="kg-header__inner">
+    <a class="kg-header__logo" href="/">
+      <img src="https://static.tildacdn.com/tild6635-6364-4038-b435-383931313936/photo.png" alt="Korpigra">
+    </a>
+
+    <div class="kg-header__right">
+      <div class="kg-header__contacts">
+        <a href="tel:+74951918145">+7&nbsp;(495)&nbsp;191-81-45</a>
+        <a href="mailto:event@korpigra.ru">event@korpigra.ru</a>
+      </div>
+
+     <a class="kg-header__btn" href="#popup:zakazshapka">Заказать</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    // Логотип: сброс фильтров (игр и доп. услуг)
+    var logo = e.target.closest('.kg-header__logo');
+    if (logo) {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('kg:gamesFilter', {
+        detail: { targetRec: 'kgGamesRoot', category: 'all', format: 'all' }
+      }));
+      window.dispatchEvent(new CustomEvent('kg:addonsFilter', {
+        detail: { addon: 'all' }
+      }));
+      window.dispatchEvent(new CustomEvent('kg:resetFilters'));
+      return;
+    }
+
+    var btn = e.target.closest('.kg-header__btn');
+    if (!btn) return;
+
+    // если ссылка на попап — даём Тильде сделать своё дело
+    var href = btn.getAttribute('href');
+    if (href && href.startsWith('#popup:')) {
+      e.preventDefault();
+
+      if (typeof tildaPopup === 'function') {
+        tildaPopup(href.replace('#popup:', ''));
+      } else {
+        // fallback — стандартное поведение Тильды
+        window.location.hash = href;
+      }
+    }
+  });
+})();
+</script>

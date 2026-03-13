@@ -1,0 +1,1201 @@
+/* ===== БЛОК: Сегментированное меню — фильтры (категория, формат, доп. услуги) + dropdown выбора карточек ===== */
+
+<style>
+/* ===== KP Segmented Menu (clean, not shouting) ===== */
+.kpSeg, .kpSeg *{ box-sizing:border-box; }
+
+:root{
+  --kp-bg:#FFFFFF;
+  --kp-ink:#2B2927;
+  --kp-muted: rgba(43,41,39,.55);
+  --kp-accent:#7070EE;
+  --kp-accent2:#FFD400;
+  --kp-radius: 24px;
+  --kp-header-height: 80px;
+  --kp-stuck-gap: 16px;
+  --kp-menu-max-width: 1240px;
+  --kp-menu-margin: 32px;
+  --kp-menu-bg-alpha: 0.82;
+}
+
+#kpSegMenuWrap{
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#kpSegMenu{
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 9999;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kpSeg{
+  width: min(var(--kp-menu-max-width, 1240px), calc(100% - var(--kp-menu-margin, 32px)));
+  max-width: calc(100% - var(--kp-menu-margin, 32px));
+  margin: -6px auto 0;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 16px 20px;
+  border-radius: var(--kp-radius);
+  background: rgba(255,255,255,var(--kp-menu-bg-alpha, 0.82));
+  border: 1px solid rgba(43,41,39,.10);
+  box-shadow: 0 18px 60px rgba(0,0,0,.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-sizing: border-box;
+}
+
+.kpSeg__bar{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.kpSeg__filters{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kpSeg__group{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.kpSeg__label{
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: rgba(43,41,39,.55);
+  margin-right: 6px;
+}
+
+/* chips */
+.kpChip{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(43,41,39,.14);
+  background: rgba(255,255,255,.78);
+  color: rgba(43,41,39,.82);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+.kpChip:hover{
+  transform: translateY(-1px);
+  border-color: rgba(43,41,39,.22);
+}
+
+.kpChip.is-active{
+  background: rgba(112,112,238,.14);
+  border-color: rgba(112,112,238,.45);
+  color: rgba(43,41,39,.92);
+}
+
+.kpChip--mode.is-active{
+  background: rgba(255,212,0,.22);
+  border-color: rgba(255,212,0,.55);
+}
+
+.kpChip--addons.is-active{
+  background: rgba(112,112,238,.14);
+  border-color: rgba(112,112,238,.45);
+  color: rgba(43,41,39,.92);
+}
+
+.kpChip--addons[data-addons="special"].is-active{
+  background: rgba(255,180,0,.22);
+  border-color: rgba(255,180,0,.55);
+}
+
+/* Dropdown: выбор карточек */
+.kpSeg__pick{
+  position: relative;
+  flex-shrink: 0;
+}
+
+.kpSeg__pickBtn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(43,41,39,.14);
+  background: rgba(255,255,255,.85);
+  color: var(--kp-ink);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.kpSeg__pickBtn:hover{
+  border-color: rgba(43,41,39,.22);
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.kpSeg__pickBtn::after{
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  margin-left: 4px;
+}
+
+.kpSeg__pick.is-open .kpSeg__pickBtn::after{
+  transform: rotate(180deg);
+}
+
+.kpSeg__pickPanel{
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.18), 0 0 0 1px rgba(43,41,39,.08);
+  padding: 12px 14px 14px 16px;
+  z-index: 100;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kpSeg__pick.is-open .kpSeg__pickPanel{
+  display: block;
+}
+
+.kpSeg__pickActions{
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(43,41,39,.08);
+}
+
+.kpSeg__pickActionsBtn{
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(43,41,39,.14);
+  background: rgba(255,255,255,.9);
+  color: var(--kp-ink);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.kpSeg__pickActionsBtn:hover{
+  background: rgba(43,41,39,.06);
+  border-color: rgba(43,41,39,.22);
+}
+
+.kpSeg__pickActionsBtn--primary{
+  border-color: rgba(112,112,238,.35);
+  background: rgba(112,112,238,.1);
+  color: var(--kp-accent);
+}
+
+.kpSeg__pickActionsBtn--primary:hover{
+  background: rgba(112,112,238,.18);
+}
+
+.kpSeg__pickSearch{
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(43,41,39,.08);
+}
+
+.kpSeg__pickSearchInput{
+  width: 100%;
+  padding: 10px 14px 10px 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(43,41,39,.12);
+  background: rgba(43,41,39,.04);
+  color: var(--kp-ink);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease;
+  box-sizing: border-box;
+}
+
+.kpSeg__pickSearchInput::placeholder{
+  color: rgba(43,41,39,.45);
+}
+
+.kpSeg__pickSearchInput:focus{
+  border-color: rgba(112,112,238,.4);
+  background: #fff;
+}
+
+.kpSeg__pickSearchWrap{
+  position: relative;
+}
+
+.kpSeg__pickSearchWrap::before{
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(43,41,39,.4)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat center;
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.kpSeg__pickSection{
+  margin-bottom: 14px;
+  padding-left: 0;
+}
+
+.kpSeg__pickSection:last-child{ margin-bottom: 0; }
+
+.kpSeg__pickHeading{
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--kp-accent);
+  margin: 0 0 10px 0;
+  padding: 0;
+  line-height: 1.3;
+}
+
+.kpSeg__pickList{
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0 !important;
+}
+
+.kpSeg__pickItem{
+  margin: 0;
+  padding: 0;
+}
+
+.kpSeg__pickLabel{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 0;
+  margin: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--kp-ink);
+  transition: background .12s ease;
+}
+
+.kpSeg__pickLabel:hover{
+  background: rgba(43,41,39,.06);
+}
+
+.kpSeg__pickLabel input[type="checkbox"]{
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  cursor: pointer;
+  border: 2px solid rgba(112,112,238,.4);
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color .2s ease, background .2s ease;
+  box-sizing: border-box;
+}
+.kpSeg__pickLabel input[type="checkbox"]:hover{
+  border-color: var(--kp-accent);
+}
+.kpSeg__pickLabel input[type="checkbox"]:checked{
+  background: var(--kp-accent);
+  border-color: var(--kp-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.kpSeg__pickCopy{
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(43,41,39,.08);
+}
+
+.kpSeg__pickCopyBtn{
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(112,112,238,.35);
+  background: rgba(112,112,238,.1);
+  color: var(--kp-accent);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.kpSeg__pickCopyBtn:hover{
+  background: rgba(112,112,238,.18);
+}
+
+.kpSeg__pickCopyBtn.copied{
+  background: rgba(43,41,39,.08);
+  border-color: rgba(43,41,39,.15);
+  color: var(--kp-ink);
+}
+
+/* на всякий случай: если блоки Тильды режут overflow */
+.t-rec, .t396, .t396__artboard, .t396__carrier, .t396__filter{
+  overflow: visible !important;
+}
+
+/* Desktop: при скролле меню фиксируется под шапкой (включается через JS) */
+@media (min-width: 981px){
+  #kpSegMenuWrap{
+    position: relative;
+    z-index: 9999;
+    width: 100%;
+    max-width: 100%;
+  }
+  #kpSegMenu.kpSeg--stuck{
+    position: fixed !important;
+    top: calc(var(--kp-header-height, 80px) + var(--kp-stuck-gap, 12px)) !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: var(--kp-stuck-width, min(1240px, calc(100vw - 32px))) !important;
+    max-width: calc(100vw - 32px) !important;
+    z-index: 9999;
+    box-sizing: border-box;
+    transition: opacity .25s ease, visibility .25s ease, transform .25s ease;
+  }
+  #kpSegMenu.kpSeg--stuck.kpSeg--hidden{
+    transform: translateY(calc(-100% - 20px)) !important;
+    -webkit-transform: translateY(calc(-100% - 20px)) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 980px){
+  .kpSeg{
+    width: calc(100% - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+  .kpSeg__bar{ flex-direction: column; gap: 12px; }
+  .kpSeg__pick{ width: 100%; }
+  .kpSeg__pickBtn{
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  .kpSeg__pickPanel{ left: 0; right: 0; width: 100%; max-height: 60vh; }
+  .kpSeg__pickItem,
+  .kpSeg__pickLabel{
+    min-height: 48px;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+  }
+  .kpSeg__pickLabel input[type="checkbox"]{
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .kpSeg__pickActionsBtn,
+  .kpSeg__pickCopyBtn{
+    min-height: 44px;
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  .kpSeg__pickSearchInput{
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .kpChip{
+    min-height: 44px;
+    padding: 10px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+</style>
+
+<section class="kpSeg" id="kpSegMenu">
+  <div class="kpSeg__bar">
+    <div class="kpSeg__filters">
+      <div class="kpSeg__group" aria-label="Категории игр">
+        <span class="kpSeg__label">Категория:</span>
+        <span class="kpChip is-active" data-cat="all">Все</span>
+        <span class="kpChip" data-cat="intel">Интеллектуальные</span>
+        <span class="kpChip" data-cat="music">Музыкальные</span>
+        <span class="kpChip" data-cat="fun">Развлекательные</span>
+      </div>
+      <div class="kpSeg__group" aria-label="Формат">
+        <span class="kpSeg__label">Формат:</span>
+        <span class="kpChip kpChip--mode" data-mode="offline">Офлайн</span>
+        <span class="kpChip kpChip--mode" data-mode="online">Онлайн</span>
+        <span class="kpChip kpChip--mode" data-mode="both">Гибрид</span>
+      </div>
+      <div class="kpSeg__group" aria-label="Что еще может понадобиться:">
+        <span class="kpSeg__label">Что еще может понадобиться:</span>
+        <span class="kpChip kpChip--addons is-active" data-addons="all">Все</span>
+        <span class="kpChip kpChip--addons" data-addons="special">Специальное предложение</span>
+      </div>
+    </div>
+
+    <div class="kpSeg__pick" id="kpSegPick">
+      <button class="kpSeg__pickBtn" type="button" id="kpSegPickBtn" aria-expanded="false" aria-haspopup="listbox">
+        Все услуги
+      </button>
+      <div class="kpSeg__pickPanel" id="kpSegPickPanel" role="listbox" aria-multiselectable="true">
+        <div class="kpSeg__pickActions">
+          <button class="kpSeg__pickActionsBtn kpSeg__pickActionsBtn--primary" type="button" id="kpSegSelectAll">Выбрать все</button>
+          <button class="kpSeg__pickActionsBtn" type="button" id="kpSegReset">Сбросить</button>
+        </div>
+        <div class="kpSeg__pickSearch">
+          <div class="kpSeg__pickSearchWrap">
+            <input class="kpSeg__pickSearchInput" type="text" id="kpSegSearch" placeholder="Поиск по играм и услугам" autocomplete="off">
+          </div>
+        </div>
+        <div class="kpSeg__pickSection" id="kpSegPickGames">
+          <div class="kpSeg__pickHeading">Игры и активности</div>
+          <ul class="kpSeg__pickList" id="kpSegPickGamesList"></ul>
+        </div>
+        <div class="kpSeg__pickSection" id="kpSegPickAddons">
+          <div class="kpSeg__pickHeading">Что еще может понадобиться:</div>
+          <ul class="kpSeg__pickList" id="kpSegPickAddonsList"></ul>
+        </div>
+        <div class="kpSeg__pickCopy">
+          <button class="kpSeg__pickCopyBtn" type="button" id="kpSegCopyLink">Копировать ссылку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  function $all(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+  function byId(id){ return document.getElementById(id); }
+
+  const menu = byId('kpSegMenu');
+  if(!menu) return;
+
+  var menuWrap = byId('kpSegMenuWrap');
+  if(!menuWrap){
+    menuWrap = document.createElement('div');
+    menuWrap.id = 'kpSegMenuWrap';
+    if(menu.parentNode){ menu.parentNode.insertBefore(menuWrap, menu); menuWrap.appendChild(menu); }
+  }
+
+  function getHeaderHeightPx(){
+    var v = '';
+    try{ v = getComputedStyle(document.documentElement).getPropertyValue('--kp-header-height').trim(); } catch(e){}
+    if(!v) return 80;
+    var n = parseFloat(v);
+    return isNaN(n) ? 80 : n;
+  }
+
+  function getAddonsRootForSticky(){
+    return getAddonsRoot();
+  }
+
+  function updateSticky(){
+    if(window.innerWidth < 981){
+      menu.classList.remove('kpSeg--stuck');
+      menu.classList.remove('kpSeg--hidden');
+      menu.style.removeProperty('--kp-stuck-left');
+      menu.style.removeProperty('--kp-stuck-width');
+      if(menuWrap) menuWrap.style.height = '';
+      return;
+    }
+    var headerH = getHeaderHeightPx();
+    var wrapRect = menuWrap.getBoundingClientRect();
+    var wrapTop = wrapRect.top + window.pageYOffset;
+    var threshold = wrapTop - headerH;
+    if(window.pageYOffset >= threshold){
+      var maxW = 1100, margin = 48;
+      try {
+        var v = getComputedStyle(document.documentElement).getPropertyValue('--kp-menu-max-width');
+        if(v){ var n = parseFloat(v); if(!isNaN(n)) maxW = n; }
+        v = getComputedStyle(document.documentElement).getPropertyValue('--kp-menu-margin');
+        if(v){ n = parseFloat(v); if(!isNaN(n)) margin = n; }
+      } catch(e){}
+      var w = Math.min(maxW, window.innerWidth - margin);
+      var left = (window.innerWidth - w) / 2;
+      if(!menu.classList.contains('kpSeg--stuck')){
+        menuWrap.style.height = (menu.offsetHeight || wrapRect.height) + 'px';
+        menu.classList.add('kpSeg--stuck');
+      }
+      menu.style.setProperty('--kp-stuck-left', left + 'px');
+      menu.style.setProperty('--kp-stuck-width', w + 'px');
+      var addonsRoot = getAddonsRootForSticky();
+      if(addonsRoot){
+        var addonsRect = addonsRoot.getBoundingClientRect();
+        var pastAddonsBlock = addonsRect.bottom < 0;
+        menu.classList.toggle('kpSeg--hidden', pastAddonsBlock);
+      } else {
+        menu.classList.remove('kpSeg--hidden');
+      }
+    } else {
+      if(menu.classList.contains('kpSeg--stuck')){
+        menu.classList.remove('kpSeg--stuck');
+        menu.classList.remove('kpSeg--hidden');
+        menu.style.removeProperty('--kp-stuck-left');
+        menu.style.removeProperty('--kp-stuck-width');
+        menuWrap.style.height = '';
+      }
+    }
+  }
+
+  var stickyTicking = false;
+  function onStickyTick(){
+    updateSticky();
+    stickyTicking = false;
+  }
+  function requestStickyUpdate(){
+    if(!stickyTicking){ stickyTicking = true; requestAnimationFrame(onStickyTick); }
+  }
+
+  window.addEventListener('scroll', requestStickyUpdate, { passive: true });
+  window.addEventListener('resize', function(){ requestStickyUpdate(); updateSticky(); });
+  setTimeout(updateSticky, 100);
+  setTimeout(updateSticky, 500);
+
+  const catChips   = $all('[data-cat]', menu);
+  const modeChips  = $all('[data-mode]', menu);
+  const addonsChips = $all('[data-addons]', menu);
+  const pickWrap   = menu.querySelector('#kpSegPick') || byId('kpSegPick');
+  const pickBtn    = menu.querySelector('#kpSegPickBtn') || byId('kpSegPickBtn');
+  const pickPanel  = menu.querySelector('#kpSegPickPanel') || byId('kpSegPickPanel');
+  const gamesList  = menu.querySelector('#kpSegPickGamesList') || byId('kpSegPickGamesList');
+  const addonsList = menu.querySelector('#kpSegPickAddonsList') || byId('kpSegPickAddonsList');
+
+  let state = { cat: 'all', mode: null, addonsFilter: 'all', activeSection: 'games' };
+  let gameCheckboxes = [];
+  let addonCheckboxes = [];
+
+  function setActive(list, predicate){
+    list.forEach(el => el.classList.toggle('is-active', !!predicate(el)));
+  }
+
+  function normalizeFormat(mode){
+    if(!mode) return null;
+    if(mode === 'online') return 'online';
+    if(mode === 'offline') return 'offline';
+    if(mode === 'both') return 'both';
+    return null;
+  }
+
+  function dispatchGamesFilter(){
+    var selectedGameIds = [];
+    gameCheckboxes.forEach(function(cb){
+      if(cb.checked && cb._card){
+        var id = getGameId(cb._card);
+        if(id) selectedGameIds.push(id);
+      }
+    });
+    window.dispatchEvent(new CustomEvent('kg:gamesFilter', {
+      detail: {
+        targetRec: 'kgGamesRoot',
+        category: state.cat,
+        format: normalizeFormat(state.mode),
+        selectedGameIds: selectedGameIds
+      }
+    }));
+  }
+
+  function dispatchAddonsSelection(){
+    var selectedIndices = [];
+    addonCheckboxes.forEach(function(cb){
+      if(cb.checked && typeof cb._addonIndex === 'number') selectedIndices.push(cb._addonIndex);
+    });
+    try { window.__kgAddonsSelection = { selectedIndices: selectedIndices }; } catch(e) {}
+    window.dispatchEvent(new CustomEvent('kg:addonsSelection', {
+      detail: { selectedIndices: selectedIndices }
+    }));
+  }
+
+  /* Блок игр: часть 1 — #rec1924536931 (стили), часть 2 — #rec1924570741 (контент с id="kgGamesRoot") */
+  function getGamesRoot(){
+    return byId('kgGamesRoot') || document.querySelector('#rec1924570741 .kg-games') || document.querySelector('#rec1924570741') || document.querySelector('#rec1817658841 .kg-games') || document.querySelector('#rec1817658841');
+  }
+
+  function getAddonsRoot(){
+    var rec = byId('rec1817679231');
+    if(rec) return rec.querySelector('.kg-addons') || rec;
+    return byId('kgAddonsRoot') || document.querySelector('#rec1817679231 .kg-addons') || document.querySelector('#rec1817679231') || document.querySelector('section.kg-addons');
+  }
+
+  function getGamesGrid(){
+    var root = getGamesRoot();
+    if(root) return root.querySelector('#kgGamesGrid') || root.querySelector('.kg-grid') || null;
+    return byId('kgGamesGrid') || document.querySelector('#kgGamesRoot .kg-grid') || document.querySelector('#rec1924570741 .kg-grid') || document.querySelector('#rec1817658841 .kg-grid');
+  }
+
+  function getAddonsGrid(){
+    var root = getAddonsRoot();
+    if(root) return root.querySelector('#kgAddonsGrid') || root.querySelector('.kg-grid') || null;
+    return byId('kgAddonsGrid') || document.querySelector('#kgAddonsRoot .kg-grid') || document.querySelector('.kg-addons .kg-grid');
+  }
+
+  function scrollToBlock(el) {
+    if(!el) return;
+    var headerH = 80;
+    try {
+      var v = getComputedStyle(document.documentElement).getPropertyValue('--kp-header-height');
+      if(v) { var n = parseFloat(v); if(!isNaN(n)) headerH = n; }
+    } catch(e) {}
+    var menuH = menu ? menu.offsetHeight : 0;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - headerH - menuH;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  function cardMatchesCategory(card, cat){
+    if(!card || cat === 'all') return true;
+    var type = (card.getAttribute('data-type') || '').trim();
+    var words = type.split(/\s+/).filter(Boolean);
+    return words.indexOf(cat) !== -1;
+  }
+
+  function cardMatchesFormat(card, mode){
+    if(!card || !mode) return true;
+    var format = (card.getAttribute('data-format') || '').trim().toLowerCase();
+    if(mode === 'offline') return format === 'offline' || format === 'both';
+    if(mode === 'online') return format === 'online' || format === 'both';
+    if(mode === 'both') return format === 'both';
+    return false;
+  }
+
+  function isSpecialAddon(card){
+    if(!card) return false;
+    return card.getAttribute('data-special') === '1' || card.getAttribute('data-addon-filter') === 'special';
+  }
+
+  function getTitle(card){
+    var t = card.querySelector('.kg-title');
+    return (t && t.textContent) ? t.textContent.trim() : (card.getAttribute('data-title') || '').trim() || '—';
+  }
+
+  function getGameId(card){
+    return (card.getAttribute('data-id') || '').trim() || null;
+  }
+
+  var URL_PARAM_GAMES = 'games';
+  var URL_PARAM_ADDONS = 'addons';
+
+  function parseUrlSelection(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var g = params.get(URL_PARAM_GAMES);
+      var a = params.get(URL_PARAM_ADDONS);
+      if(!g && !a) return null;
+      var gameIds = new Set();
+      var addonIndices = new Set();
+      var addonTitles = new Set();
+      var addonsByIndex = true;
+      if(g) g.split(',').forEach(function(id){ var s = id.trim(); if(s) gameIds.add(s); });
+      if(a){
+        if(a.indexOf('|') !== -1){
+          addonsByIndex = false;
+          a.split('|').forEach(function(enc){ try { var t = decodeURIComponent(enc); if(t) addonTitles.add(t); } catch(e){} });
+        } else {
+          a.split(',').forEach(function(s){
+            var n = parseInt(s, 10);
+            if(!isNaN(n) && n >= 0) addonIndices.add(n);
+          });
+        }
+      }
+      var hasAddons = addonTitles.size > 0 || addonIndices.size > 0;
+      if(gameIds.size === 0 && !hasAddons) return null;
+      return { gameIds: gameIds, addonIndices: addonIndices, addonTitles: addonTitles, hasGames: gameIds.size > 0, hasAddons: hasAddons, addonsByIndex: addonsByIndex };
+    } catch(e) { return null; }
+  }
+
+  function updateUrlFromSelection(){
+    try {
+      var gameIds = [];
+      var addonIndices = [];
+      gameCheckboxes.forEach(function(cb){ if(cb.checked && cb._card){ var id = getGameId(cb._card); if(id) gameIds.push(id); } });
+      addonCheckboxes.forEach(function(cb){ if(cb.checked && typeof cb._addonIndex === 'number') addonIndices.push(cb._addonIndex); });
+      addonIndices.sort(function(a,b){ return a - b; });
+      var params = new URLSearchParams(window.location.search);
+      if(gameIds.length > 0) params.set(URL_PARAM_GAMES, gameIds.join(','));
+      else params.delete(URL_PARAM_GAMES);
+      if(addonIndices.length > 0) params.set(URL_PARAM_ADDONS, addonIndices.join(','));
+      else params.delete(URL_PARAM_ADDONS);
+      var search = params.toString();
+      var url = search ? (window.location.pathname + '?' + search) : window.location.pathname;
+      if(window.location.search !== (search ? '?' + search : '')) window.history.replaceState({}, '', url);
+    } catch(e) {}
+  }
+
+  function isCheckedFromUrl(card, isGame, urlSel, addonIndex){
+    if(!urlSel) return true;
+    if(isGame){
+      if(!urlSel.hasGames) return true;
+      var id = getGameId(card);
+      return id ? urlSel.gameIds.has(id) : true;
+    }
+    if(!urlSel.hasAddons) return true;
+    if(urlSel.addonsByIndex) return urlSel.addonIndices.has(addonIndex);
+    var title = getTitle(card);
+    return title && title !== '—' ? urlSel.addonTitles.has(title) : true;
+  }
+
+  function buildDropdown(){
+    if(!gamesList || !addonsList) return;
+
+    var urlSel = parseUrlSelection();
+
+    gamesList.innerHTML = '';
+    addonsList.innerHTML = '';
+    gameCheckboxes = [];
+    addonCheckboxes = [];
+
+    var gGrid = getGamesGrid();
+    var aGrid = getAddonsGrid();
+    var gameCards = gGrid ? $all('.kg-card', gGrid) : [];
+    var addonCards = aGrid ? $all('.kg-card', aGrid) : [];
+
+    gameCards.forEach(function(card){
+      var title = getTitle(card);
+      var li = document.createElement('li');
+      li.className = 'kpSeg__pickItem';
+      var label = document.createElement('label');
+      label.className = 'kpSeg__pickLabel';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isCheckedFromUrl(card, true, urlSel);
+      cb._card = card;
+      cb._isGame = true;
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(title));
+      li.appendChild(label);
+      gamesList.appendChild(li);
+      gameCheckboxes.push(cb);
+      cb.addEventListener('change', onSelectionChange);
+    });
+
+    addonCards.forEach(function(card, idx){
+      var title = getTitle(card);
+      var li = document.createElement('li');
+      li.className = 'kpSeg__pickItem';
+      var label = document.createElement('label');
+      label.className = 'kpSeg__pickLabel';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isCheckedFromUrl(card, false, urlSel, idx);
+      cb._card = card;
+      cb._addonIndex = idx;
+      cb._isGame = false;
+      label.appendChild(cb);
+      label.appendChild(document.createTextNode(title));
+      li.appendChild(label);
+      addonsList.appendChild(li);
+      addonCheckboxes.push(cb);
+      cb.addEventListener('change', onSelectionChange);
+    });
+
+    if(gameCards.length === 0) byId('kpSegPickGames').style.display = 'none';
+    else byId('kpSegPickGames').style.display = '';
+    if(addonCards.length === 0) byId('kpSegPickAddons').style.display = 'none';
+    else byId('kpSegPickAddons').style.display = '';
+    applySearchFilter();
+  }
+
+  function onSelectionChange(){
+    applySelectionFilter();
+    updateUrlFromSelection();
+  }
+
+  function applyAddonsVisibilityInBlock(){
+    var root = getAddonsRoot();
+    var grid = root ? (root.querySelector('#kgAddonsGrid') || root.querySelector('.kg-grid')) : null;
+    if(!grid) return;
+    var cards = grid.querySelectorAll('.kg-card');
+    var selectedIndices = {};
+    addonCheckboxes.forEach(function(cb){
+      if(cb.checked && typeof cb._addonIndex === 'number') selectedIndices[cb._addonIndex] = true;
+    });
+    for(var i = 0; i < cards.length; i++){
+      var card = cards[i];
+      var show = !!selectedIndices[i];
+      if(show && state.addonsFilter === 'special') show = isSpecialAddon(card);
+      if(show){ card.style.removeProperty('display'); }
+      else { card.style.setProperty('display', 'none', 'important'); }
+    }
+  }
+
+  function applySelectionFilter(){
+    gameCheckboxes.forEach(function(cb){
+      var card = cb._card;
+      if(!card) return;
+      var show = cb.checked && (!state.mode || cardMatchesFormat(card, state.mode));
+      if(show){
+        card.style.removeProperty('display');
+        card.classList.remove('is-hidden');
+      } else {
+        card.style.setProperty('display', 'none', 'important');
+      }
+    });
+    addonCheckboxes.forEach(function(cb){
+      var card = cb._card;
+      if(!card) return;
+      var show = cb.checked;
+      if(state.addonsFilter === 'special') show = show && isSpecialAddon(card);
+      if(show){ card.style.removeProperty('display'); }
+      else { card.style.setProperty('display', 'none', 'important'); }
+    });
+    applyAddonsVisibilityInBlock();
+    dispatchAddonsSelection();
+    updateEmptyState();
+    dispatchGamesFilter();
+    setTimeout(applySelectionFilterAfterGames, 50);
+    setTimeout(applySelectionFilterAfterGames, 150);
+  }
+
+  function applySelectionFilterAfterGames(){
+    gameCheckboxes.forEach(function(cb){
+      var card = cb._card;
+      if(!card) return;
+      var show = cb.checked && (!state.mode || cardMatchesFormat(card, state.mode));
+      if(show){
+        card.style.removeProperty('display');
+        card.classList.remove('is-hidden');
+      } else {
+        card.style.setProperty('display', 'none', 'important');
+      }
+    });
+    addonCheckboxes.forEach(function(cb){
+      var card = cb._card;
+      if(!card) return;
+      var show = cb.checked;
+      if(state.addonsFilter === 'special') show = show && isSpecialAddon(card);
+      if(show){ card.style.removeProperty('display'); }
+      else { card.style.setProperty('display', 'none', 'important'); }
+    });
+    applyAddonsVisibilityInBlock();
+    dispatchAddonsSelection();
+    updateEmptyState();
+  }
+
+  function countVisibleCards(root){
+    if(!root) return 0;
+    var grid = root.querySelector && root.querySelector('.kg-grid');
+    if(!grid) return 0;
+    var cards = grid.querySelectorAll && grid.querySelectorAll('.kg-card');
+    var n = 0;
+    for(var i = 0; i < cards.length; i++){
+      try {
+        if(getComputedStyle(cards[i]).display !== 'none') n++;
+      } catch(e){}
+    }
+    return n;
+  }
+
+  function updateEmptyState(){
+    var emptyEl = byId('kpSegEmptyState');
+    var gamesRoot = getGamesRoot();
+    var addonsRoot = getAddonsRoot();
+    if(!emptyEl) return;
+    var gamesVisible = countVisibleCards(gamesRoot);
+    var addonsVisible = countVisibleCards(addonsRoot);
+    var nothingShown = gamesVisible === 0 && addonsVisible === 0;
+    if(nothingShown){
+      emptyEl.classList.add('is-visible');
+      emptyEl.setAttribute('aria-hidden', 'false');
+      if(gamesRoot){ gamesRoot.style.setProperty('display', 'none', 'important'); }
+      if(addonsRoot){ addonsRoot.style.setProperty('display', 'none', 'important'); }
+    } else {
+      emptyEl.classList.remove('is-visible');
+      emptyEl.setAttribute('aria-hidden', 'true');
+      if(gamesRoot){ gamesRoot.style.removeProperty('display'); }
+      if(addonsRoot){
+        addonsRoot.style.removeProperty('display');
+        var addonsRec = byId('rec1817679231');
+        if(addonsRec) addonsRec.style.removeProperty('display');
+      }
+    }
+  }
+
+  function showBothSections(){
+    var gamesRoot = getGamesRoot();
+    var addonsRoot = getAddonsRoot();
+    if(gamesRoot) gamesRoot.style.display = '';
+    if(addonsRoot) addonsRoot.style.display = '';
+  }
+
+  function syncDropdownFromCategory(){
+    if(gameCheckboxes.length === 0) buildDropdown();
+    gameCheckboxes.forEach(function(cb){
+      var card = cb._card;
+      if(!card) return;
+      cb.checked = cardMatchesCategory(card, state.cat);
+    });
+    applySelectionFilter();
+    updateUrlFromSelection();
+  }
+
+  function syncDropdownFromAddonsFilter(){
+    if(addonCheckboxes.length === 0) buildDropdown();
+    addonCheckboxes.forEach(function(cb){
+      var card = cb._card;
+      if(!card) return;
+      if(state.addonsFilter === 'all') cb.checked = true;
+      else cb.checked = isSpecialAddon(card);
+    });
+    applySelectionFilter();
+    updateUrlFromSelection();
+  }
+
+  function updateChipsActiveState(){
+    setActive(catChips, function(x){
+      var c = x.getAttribute('data-cat');
+      if(c === 'all') return state.cat === 'all' && state.activeSection === 'games';
+      return state.cat === c;
+    });
+    setActive(modeChips, function(x){ return state.mode && x.getAttribute('data-mode') === state.mode; });
+    setActive(addonsChips, function(x){
+      var addons = x.getAttribute('data-addons');
+      if(addons === 'all') return state.addonsFilter === 'all' && state.activeSection === 'addons';
+      return state.addonsFilter === addons;
+    });
+  }
+
+  if(pickBtn && pickPanel){
+    pickBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      pickWrap.classList.toggle('is-open');
+      pickBtn.setAttribute('aria-expanded', pickWrap.classList.contains('is-open'));
+    });
+    document.addEventListener('click', function(e){
+      if(pickWrap.classList.contains('is-open') && !pickWrap.contains(e.target)){
+        pickWrap.classList.remove('is-open');
+        pickBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  function getItemSearchText(item){
+    var label = item.querySelector('.kpSeg__pickLabel');
+    if(!label) return '';
+    var text = label.textContent || '';
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
+  function applySearchFilter(){
+    var searchEl = menu.querySelector('#kpSegSearch') || byId('kpSegSearch');
+    if(!searchEl) return;
+    var q = (searchEl.value || '').trim().toLowerCase();
+    var panel = menu.querySelector('#kpSegPickPanel') || pickPanel;
+    if(!panel) return;
+    var items = $all('.kpSeg__pickItem', panel);
+    items.forEach(function(item){
+      var text = getItemSearchText(item).toLowerCase();
+      var show = !q || text.indexOf(q) !== -1;
+      item.style.display = show ? '' : 'none';
+    });
+  }
+
+  var searchInput = menu.querySelector('#kpSegSearch') || byId('kpSegSearch');
+  if(searchInput){
+    searchInput.addEventListener('input', applySearchFilter);
+    searchInput.addEventListener('keydown', function(e){ e.stopPropagation(); });
+  }
+
+  if(addonsChips.length){
+    addonsChips.forEach(function(ch){
+      ch.addEventListener('click', function(e){
+        e.preventDefault();
+        state.activeSection = 'addons';
+        state.addonsFilter = ch.getAttribute('data-addons') || 'all';
+        setActive(addonsChips, function(x){
+          var addons = x.getAttribute('data-addons');
+          if(addons === 'all') return state.addonsFilter === 'all' && state.activeSection === 'addons';
+          return state.addonsFilter === addons;
+        });
+        setActive(catChips, function(x){
+          var c = x.getAttribute('data-cat');
+          if(c === 'all') return state.cat === 'all' && state.activeSection === 'games';
+          return state.cat === c;
+        });
+        syncDropdownFromAddonsFilter();
+        scrollToBlock(getAddonsRoot());
+      });
+    });
+  }
+
+  var selectAllBtn = byId('kpSegSelectAll');
+  if(selectAllBtn){
+    selectAllBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      state.cat = 'all';
+      state.mode = null;
+      state.addonsFilter = 'all';
+      state.activeSection = 'games';
+      gameCheckboxes.forEach(function(cb){ cb.checked = true; });
+      addonCheckboxes.forEach(function(cb){ cb.checked = true; });
+      updateChipsActiveState();
+      onSelectionChange();
+      dispatchGamesFilter();
+      setTimeout(applySelectionFilterAfterGames, 80);
+    });
+  }
+
+  var resetBtn = byId('kpSegReset');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      state.cat = 'all';
+      state.mode = null;
+      state.addonsFilter = 'all';
+      state.activeSection = 'games';
+      gameCheckboxes.forEach(function(cb){ cb.checked = false; });
+      addonCheckboxes.forEach(function(cb){ cb.checked = false; });
+      updateChipsActiveState();
+      updateUrlFromSelection();
+      dispatchGamesFilter();
+      applySelectionFilter();
+      setTimeout(function(){ applySelectionFilterAfterGames(); updateEmptyState(); }, 50);
+    });
+  }
+
+  var copyBtn = byId('kpSegCopyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      updateUrlFromSelection();
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          copyBtn.textContent = 'Скопировано';
+          copyBtn.classList.add('copied');
+          setTimeout(function(){ copyBtn.textContent = 'Копировать ссылку'; copyBtn.classList.remove('copied'); }, 2000);
+        }).catch(function(){ window.prompt('Скопируйте ссылку:', url); });
+      } else {
+        window.prompt('Скопируйте ссылку:', url);
+      }
+    });
+  }
+
+  catChips.forEach(function(ch){
+    ch.addEventListener('click', function(e){
+      e.preventDefault();
+      state.activeSection = 'games';
+      state.cat = ch.getAttribute('data-cat') || 'all';
+      setActive(catChips, function(x){
+        var c = x.getAttribute('data-cat');
+        if(c === 'all') return state.cat === 'all' && state.activeSection === 'games';
+        return state.cat === c;
+      });
+      setActive(addonsChips, function(x){
+        var addons = x.getAttribute('data-addons');
+        if(addons === 'all') return state.addonsFilter === 'all' && state.activeSection === 'addons';
+        return state.addonsFilter === addons;
+      });
+      if(state.cat === 'all'){
+        state.mode = null;
+        setActive(modeChips, function(){ return false; });
+      }
+      syncDropdownFromCategory();
+      scrollToBlock(getGamesRoot());
+      dispatchGamesFilter();
+      setTimeout(applySelectionFilterAfterGames, 80);
+    });
+  });
+
+  modeChips.forEach(function(ch){
+    ch.addEventListener('click', function(e){
+      e.preventDefault();
+      var clicked = ch.getAttribute('data-mode');
+      state.mode = (state.mode === clicked) ? null : clicked;
+      setActive(modeChips, function(x){ return state.mode && x.getAttribute('data-mode') === state.mode; });
+      dispatchGamesFilter();
+      setTimeout(applySelectionFilterAfterGames, 80);
+    });
+  });
+
+  window.addEventListener('kg:gamesFilter', function(){
+    setTimeout(applySelectionFilterAfterGames, 0);
+  });
+
+  window.addEventListener('kg:resetFilters', function(){
+    state.cat = 'all';
+    state.mode = null;
+    state.addonsFilter = 'all';
+    state.activeSection = 'games';
+    gameCheckboxes.forEach(function(cb){ cb.checked = true; });
+    addonCheckboxes.forEach(function(cb){ cb.checked = true; });
+    updateChipsActiveState();
+    onSelectionChange();
+    dispatchGamesFilter();
+    setTimeout(applySelectionFilterAfterGames, 80);
+  });
+
+  function init(){
+    updateChipsActiveState();
+    showBothSections();
+    buildDropdown();
+    dispatchGamesFilter();
+    setTimeout(applySelectionFilter, 0);
+    setTimeout(applySelectionFilterAfterGames, 100);
+  }
+
+  init();
+  setTimeout(function(){ buildDropdown(); applySelectionFilter(); }, 300);
+  setTimeout(function(){ buildDropdown(); applySelectionFilter(); }, 900);
+})();
+</script>

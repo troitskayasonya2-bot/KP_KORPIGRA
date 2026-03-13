@@ -1,0 +1,60 @@
+/* ===== БЛОК: Подсказка «Листайте вправо» на мобилке (анимация пальца, автоскрытие) ===== */
+
+<style>
+.kg-sh-root{
+  display: block !important;
+  text-align: center;
+  padding: 10px 0 6px;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.85;
+  animation: kgShFadeOut 3s forwards;
+}
+.kg-sh-root.is-hidden{
+  display: none !important;
+}
+.kg-sh-root .kg-sh-finger{
+  font-size: 36px;
+  line-height: 1;
+  display: block;
+  margin-bottom: 4px;
+  animation: kgShSwipeAction 1.5s infinite ease-in-out;
+}
+.kg-sh-root .kg-sh-text{
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+@keyframes kgShSwipeAction {
+  0% { transform: translateX(40px); opacity: 0; }
+  50% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(-40px); opacity: 0; }
+}
+@keyframes kgShFadeOut {
+  70% { opacity: 0.85; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@media (min-width: 761px){
+  .kg-sh-root{ display: none !important; }
+}
+</style>
+<div class="kg-sh-root" id="kgScrollHintBlock">
+  <div class="kg-sh-finger">👆</div>
+  <p class="kg-sh-text">Листайте вправо</p>
+</div>
+<script>
+(function(){
+  function init(){
+    var hint = document.getElementById('kgScrollHintBlock');
+    if(!hint) return;
+    function hide(){ hint.classList.add('is-hidden'); }
+    setTimeout(hide, 3200);
+    document.addEventListener('touchstart', hide, { once: true, passive: true });
+    var grid = document.querySelector('#kgGamesGrid') || document.querySelector('.kg-grid');
+    if(grid) grid.addEventListener('scroll', hide, { once: true });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

@@ -1,0 +1,243 @@
+/* ===== БЛОК: Hero — плитки с меню (левая большая + правая колонка из 2) ===== */
+
+<style>
+/* ===== KP Header Tiles (menu width + hover animation) ===== */
+.kpHero, .kpHero *{ box-sizing:border-box; }
+
+:root{
+  --kp-hero-radius: 34px;
+  --kp-hero-max: 1240px;
+
+  --kp-ink:#2B2927;
+  --kp-stroke: rgba(43,41,39,.10);
+
+  --kp-hero-bg1: rgba(255, 245, 210, .55);
+  --kp-hero-bg2: rgba(212, 225, 255, .55);
+
+  --kp-hero-top-gap: 14px;
+}
+
+.kpHero{
+  width: min(var(--kp-hero-max), calc(100% - 32px));
+  margin: var(--kp-hero-top-gap) auto 10px;
+}
+
+.kpHero__frame{
+  position: relative;
+  border-radius: var(--kp-hero-radius);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--kp-hero-bg1), var(--kp-hero-bg2));
+  border: 1px solid var(--kp-stroke);
+  box-shadow: 0 18px 60px rgba(0,0,0,.10);
+
+  background-clip: padding-box;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.kpHero__frame::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,.45), transparent 52%),
+    radial-gradient(circle at 85% 70%, rgba(112,112,238,.20), transparent 55%);
+  filter: blur(18px);
+  opacity:.65;
+  pointer-events:none;
+}
+
+/* grid */
+.kpHero__grid{
+  position: relative;
+  z-index: 1;
+  display:grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  padding: 18px;
+}
+
+/* tile */
+.kpTile{
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #eee;
+  box-shadow: 0 12px 38px rgba(0,0,0,.12);
+  transform: translateZ(0);
+}
+
+.kpTile img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  transform: scale(1.01);
+  transition: transform .55s ease, filter .55s ease;
+  will-change: transform;
+}
+
+@media (hover:hover){
+  .kpTile:hover img{
+    transform: scale(1.06);
+    filter: saturate(1.02) contrast(1.02);
+  }
+}
+
+.kpTile--big{ min-height: 410px; }
+
+.kpHero__col{
+  display:grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  min-height: 410px;
+}
+
+/* overlay — опущен вниз */
+.kpHero__overlay{
+  position:absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 14px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap: 10px;
+  z-index: 2;
+
+  max-width: calc(100% - 44px);
+}
+
+.kpHero__logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(43,41,39,.10);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.kpHero__logo img{
+  height: 22px;
+  width: auto;
+  display:block;
+}
+
+.kpHero__title{
+  margin:0;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.80);
+  border: 1px solid rgba(43,41,39,.10);
+  box-shadow: 0 14px 34px rgba(0,0,0,.12);
+
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 1.02;
+  color: var(--kp-ink);
+  letter-spacing: -0.8px;
+  max-width: 100%;
+}
+
+/* подзаголовок скрыт */
+.kpHero__subtitle{
+  display: none !important;
+}
+
+/* tablet */
+@media (max-width: 1200px){
+  .kpHero{ width: min(1240px, calc(100% - 32px)); }
+  .kpHero__title{ font-size: 44px; }
+}
+
+/* MOBILE */
+@media (max-width: 980px){
+  :root{ --kp-hero-top-gap: 10px; }
+  .kpHero{ width: calc(100% - 20px); margin-bottom: 8px; }
+
+  .kpHero__grid{
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 0;
+  }
+  .kpHero__col{ display:none !important; }
+
+  .kpTile--big{ min-height: 360px; }
+
+  .kpHero__overlay{
+    left: 14px;
+    right: 14px;
+    bottom: 10px;
+    gap: 6px;
+    max-width: calc(100% - 28px);
+  }
+
+  .kpHero__logo{
+    padding: 8px 10px;
+    border-radius: 999px;
+  }
+  .kpHero__logo img{ height: 18px; }
+
+  .kpHero__title{
+    font-size: 30px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    line-height: 1.05;
+  }
+}
+
+/* extra small */
+@media (max-width: 520px){
+  .kpTile--big{ min-height: 320px; }
+
+  .kpHero__title{ font-size: 26px; }
+  .kpHero__overlay{ bottom: 8px; }
+  .kpHero__logo img{ height: 16px; }
+}
+</style>
+
+<section class="kpHero" aria-label="Хедер каталога">
+  <div class="kpHero__frame">
+    <div class="kpHero__grid">
+
+      <!-- ЛЕВАЯ БОЛЬШАЯ ПЛИТКА -->
+      <div class="kpTile kpTile--big">
+        <img
+          src="https://static.tildacdn.com/tild3535-3962-4736-b034-393565326334/image22.png"
+          alt="Эмоции команды"
+        >
+
+        <div class="kpHero__overlay">
+          <div class="kpHero__logo">
+            <img src="https://static.tildacdn.com/tild6635-6364-4038-b435-383931313936/photo.png" alt="Логотип">
+          </div>
+
+          <h1 class="kpHero__title">Игры и активности</h1>
+          <p class="kpHero__subtitle">и дополнительные услуги</p>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА -->
+      <div class="kpHero__col">
+        <div class="kpTile">
+          <img
+            src="https://static.tildacdn.com/tild3833-3333-4364-b262-363036373330/image1.png"
+            alt="Команда за работой"
+          >
+        </div>
+
+        <div class="kpTile">
+          <img
+            src="https://static.tildacdn.com/tild6563-3130-4535-b335-666334653965/IMG_9181.JPG"
+            alt="Командные эмоции"
+          >
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
